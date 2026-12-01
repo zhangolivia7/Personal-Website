@@ -1,0 +1,19 @@
+{
+  "name": "olivia-portfolio",
+  "private": true,
+  "version": "2026.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2",
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7"
+  }
+}

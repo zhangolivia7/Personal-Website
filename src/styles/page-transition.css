@@ -1,0 +1,26 @@
+/* Soft cream cover between navigations — no flash / half-painted frame. */
+
+html {
+  background: #f8f8f4;
+}
+
+body {
+  background: #f8f8f4;
+}
+
+html.is-booting::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: #f8f8f4;
+  pointer-events: none;
+}
+
+html.is-booting .site {
+  opacity: 0;
+}
+
+@view-transition {
+  navigation: none;
+}

@@ -1,0 +1,172 @@
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Olivia Zhang - Software Engineer who loves product design, UI/UX, and front-end dev." />
+    <meta property="og:title" content="Olivia Zhang | Portfolio" />
+    <meta property="og:description" content="Olivia Zhang - Software Engineer who loves product design, UI/UX, and front-end dev." />
+    <meta property="og:image" content="assets/Headshot.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zhangolivia7.github.io/Personal-Website/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <link href="style.css?v=20260724" rel="stylesheet">
+    <title>Olivia Zhang</title>
+</head>
+
+<body>
+
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <nav class="topbar">
+        <a href="#" class="brand">OZ</a>
+        <ul class="nav-links">
+            <li><a href="#projects">PROJECTS</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <a class="social" href="https://github.com/zhangolivia7" target="_blank" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38
+                    0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01
+                    1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95
+                    0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68
+                    0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15
+                    0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8
+                    8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+        </a>
+    </nav>
+
+    <main class="desktop-hero">
+        <div class="intro-card">
+            <div class="polaroid" style="--r:-4deg">
+                <img src="assets/Headshot.png" alt="Olivia Zhang" loading="eager" decoding="async">
+                <p class="scrawl">it's me!</p>
+            </div>
+            <div class="intro-text">
+                <p><strong>Olivia</strong> is a software engineer who loves product design, UI/UX,
+                    front-end dev, prototyping, and
+                    <span class="peekaboo" tabindex="0">finding new ways</span>
+                     to make the web a more fun place.
+                </p>
+            </div>
+        </div>
+
+        <div class="folder-scatter">
+            <a class="folder-card" href="#projects" style="top:10%; left:9%; --r:-6deg; --i:0;">
+                <span class="folder-float"><span class="folder"></span></span>
+                <span class="caption">my work</span>
+            </a>
+            <a class="folder-card" href="#about" style="top:16%; right:10%; --r:5deg; --i:1;">
+                <span class="folder-float"><span class="folder"></span></span>
+                <span class="caption">the deets</span>
+            </a>
+            <a class="folder-card" href="#contact" style="bottom:16%; left:14%; --r:4deg; --i:2;">
+                <span class="folder-float"><span class="folder"></span></span>
+                <span class="caption">say hi</span>
+            </a>
+            <a class="folder-card" href="assets/resume.pdf" download style="bottom:20%; right:8%; --r:-4deg; --i:3;">
+                <span class="folder-float"><span class="folder"></span></span>
+                <span class="caption">the resume</span>
+            </a>
+            <a class="folder-card" href="links.html" style="top:48%; left:3%; --r:3deg; --i:4;">
+                <span class="folder-float"><span class="folder"></span></span>
+                <span class="caption">elsewhere</span>
+            </a>
+        </div>
+    </main>
+
+    <section id="projects" class="content-section">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-caption">- a few things I've built -</p>
+        <div class="project-grid" id="projectGrid" data-project-limit="3"></div>
+        <p class="view-all-wrap"><a class="view-all-link" href="projects.html">view all projects →</a></p>
+    </section>
+
+    <section id="about" class="content-section">
+        <h2 class="section-title">About</h2>
+        <p class="section-caption">- the longer version -</p>
+        <div class="about-content">
+            <p class="about-intro">I'm a junior studying Computer Science at the University of Maryland
+                and female tech founder trying to spread the love of tech to others. I'm currently building Capy's Journey, a gamified mindfulness app for kids!</p>
+
+            <div class="stat-grid">
+                <div class="stat-tile">
+                    <span class="stat-num">2027</span>
+                    <span class="stat-label">B.S. Computer Science, UMD</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-num">2</span>
+                    <span class="stat-label">languages, fluent: EN/中文</span>
+                </div>
+                <div class="stat-tile">
+                    <span class="stat-num">8+</span>
+                    <span class="stat-label">Completed projects</span>
+                </div>
+            </div>
+
+            <ol class="timeline">
+                <li class="timeline-item">
+                    <span class="timeline-date">Jan 2024</span>
+                    <span class="timeline-text"><strong>Kapture</strong> - facial-tracking motion detection for
+                        patients at Children's National Hospital</span>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">Jun 2024</span>
+                    <span class="timeline-text"><strong>Den</strong> - anxiety-relief app, built during
+                        Buildspace Nights & Weekends</span>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">Sep 2024</span>
+                    <span class="timeline-text"><strong>TrachSense</strong> ships; joins UMD Bitcamp as Design
+                        Team Organizer</span>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2025</span>
+                    <span class="timeline-text">Became a <strong>Notion Campus Leader</strong> and starts
+                        creating content</span>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">Summer 2025</span>
+                    <span class="timeline-text">Builds <strong>Gather</strong>; starts <strong>Capy's
+                            Journey</strong>; promoted to Design Director for Bitcamp</span>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">Summer 2025 - now</span>
+                    <span class="timeline-text">Still building <strong>Capy's Journey</strong></span>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="contact" class="content-section">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-caption">- say hi -</p>
+        <div class="contact-links">
+            <a href="mailto:zhangolivia7@gmail.com">Email</a>
+            <a href="https://github.com/zhangolivia7" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/oliviaszhang" target="_blank">LinkedIn</a>
+        </div>
+    </section>
+
+    <footer class="player-bar" id="playerBar">
+        <span class="player-track">now playing: portfolio.mp3</span>
+        <div class="player-controls">
+            <button aria-label="Previous">⏮</button>
+            <button aria-label="Play" id="playBtn">▶</button>
+            <button aria-label="Next">⏭</button>
+        </div>
+        <button class="player-toggle" id="playerToggle" aria-label="Toggle player" aria-expanded="false">♪</button>
+        <audio id="bg-audio" src="assets/ambient.mp3" loop preload="none"></audio>
+    </footer>
+
+    <script src="assets/projects.js?v=20260724" defer></script>
+    <script src="assets/main.js?v=20260724" defer></script>
+</body>
+
+</html>

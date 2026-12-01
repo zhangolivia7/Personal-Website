@@ -1,0 +1,92 @@
+:root {
+  --bg: #f8f8f4;
+  --bg-soft: #f1f2ec;
+  --ink: #292d26;
+  --ink-strong: #252923;
+  --muted: #74786e;
+  --muted-soft: #858b7c;
+  --muted-faint: #969c8d;
+  --line: #dcddd4;
+  --sage: #e8ecdf;
+  --sage-deep: #526448;
+  --sage-mid: #456044;
+  --blush: #f1e5eb;
+  --blush-ink: #493e46;
+  --window: #fcfcf8;
+  --window-border: #d0d5c8;
+
+  --pad-x: clamp(24px, 8vw, 120px);
+  --pad-nav-y: 34px;
+  --max: 1200px;
+  --radius: 5px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --font: 'Outfit', 'Avenir Next', 'Segoe UI', sans-serif;
+  --tracking-tight: -0.045em;
+  --tracking-display: -0.04em;
+  --tracking-label: 0.08em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sage) 80%, var(--sage-deep));
+  color: var(--ink-strong);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
