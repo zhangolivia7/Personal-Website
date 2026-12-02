@@ -1,17 +1,23 @@
 import gsap from 'gsap'
-import { getFeatured, getMoreWorks, SITE } from './lib/projects'
-import { footerCtaMarkup, floralMarkup, navMarkup } from './lib/site-chrome'
-import {
-  initCursor,
-  initFloralParallax,
-  initMorePreview,
-  initReveals,
-} from './lib/motion'
+import { bloomMarkup, initHeroAbout, initHeroBloom, initHeroCopy } from './lib/bloom'
+import { getFeatured, getMoreWorks, PROJECTS, SITE } from './lib/projects'
+import { footerCtaMarkup, navMarkup } from './lib/site-chrome'
+import { initCursor, initReveals, initSectionHandoff, initSmoothScroll } from './lib/motion'
 import { initPageTransitions, markPageReady } from './lib/page-transition'
+import 'lenis/dist/lenis.css'
 import './styles/home.css'
 
 function pad(n: number) {
   return String(n).padStart(2, '0')
+}
+
+function rollChars(text: string) {
+  return [...text]
+    .map(
+      (ch, i) =>
+        `<span class="more-row__char" style="--i:${i}">${ch === ' ' ? '&nbsp;' : ch}</span>`,
+    )
+    .join('')
 }
 
 function renderHome() {
@@ -29,8 +35,7 @@ function renderHome() {
         <a
           class="work-card${offset}"
           href="${base}project.html?id=${encodeURIComponent(p.id)}"
-          style="--frame: ${p.frame}; --reveal-delay: ${140 + i * 100}ms"
-          data-reveal
+          style="--frame: ${p.frame}"
           data-project-link="${p.id}"
           aria-label="${p.name} — view case study"
         >
@@ -57,36 +62,78 @@ function renderHome() {
       <a
         class="more-row"
         href="${base}project.html?id=${encodeURIComponent(p.id)}"
-        data-preview="${p.cardImage}"
         data-reveal
         data-project-link="${p.id}"
       >
-        <span class="more-row__name">${p.name}</span>
-        <span class="more-row__arrow" aria-hidden="true">↗</span>
+        <span class="more-row__thumb" aria-hidden="true">
+          <img src="${p.cardImage}" alt="" loading="lazy" />
+        </span>
+        <span class="more-row__main">
+          <span class="more-row__name" aria-label="${p.name}">
+            <span class="more-row__name-track more-row__name-track--top" aria-hidden="true">${rollChars(p.name)}</span>
+            <span class="more-row__name-track more-row__name-track--bot" aria-hidden="true">${rollChars(p.name)}</span>
+          </span>
+          <span class="more-row__desc">${p.hook}</span>
+        </span>
+        <span class="more-row__year">${p.year}</span>
+        <span class="more-row__end" aria-hidden="true">
+          <span class="more-row__arrow more-row__arrow--out">↗</span>
+          <span class="more-row__arrow more-row__arrow--in">↗</span>
+        </span>
       </a>
     `,
     )
     .join('')
 
   root.innerHTML = `
-    <div class="site">
+    <div class="site site--home">
       ${navMarkup({ active: 'work' })}
-      <section class="home-hero" aria-label="Introduction">
-        ${floralMarkup('home-hero__floral')}
-        <div class="home-hero__text">
-          <h1 class="home-hero__title">
-            <span>Hi, I’m Olivia.</span>
-            <span>I make useful things.</span>
-          </h1>
-          <p class="home-hero__sub">
-            Software engineering × product design
-          </p>
-        </div>
-      </section>
+      ${bloomMarkup()}
+      <div class="home-screen">
+        <section class="home-hero" aria-label="Introduction">
+          <div class="home-hero__text">
+            <div class="home-hero__identity">
+              <h1 class="home-hero__title" aria-label="${SITE.nameLower}">
+                <span class="home-hero__typed" data-text="${SITE.nameLower}" aria-hidden="true"></span><span class="home-hero__caret" aria-hidden="true"></span>
+              </h1>
+            </div>
+            <div class="hero-lead">
+              <div class="hero-works-anchor">
+                <a class="hero-works" href="#work">
+                  <span class="hero-works__label">works</span>
+                  <span class="hero-works__count" aria-hidden="true">${pad(PROJECTS.length)}</span>
+                </a>
+              </div>
+              <div class="hero-about">
+                <div class="hero-about__copy" id="hero-about-more">
+                  <p class="hero-about__line">
+                    <span class="hero-about__fill">i’m a&nbsp;</span><span class="hero-about__key">product designer</span><span class="hero-about__sep">&nbsp;&amp;&nbsp;</span><span class="hero-about__key hero-about__swe" data-short="swe" data-full="software engineer">swe</span>
+                  </p>
+                  <p class="hero-about__line">
+                    <span class="hero-about__fill">currently&nbsp;</span><span class="hero-about__key">studying at UMD</span>
+                  </p>
+                  <p class="hero-about__line">
+                    <span class="hero-about__fill">and a&nbsp;</span><span class="hero-about__key">founder</span><span class="hero-about__fill">&nbsp;building products people use</span>
+                  </p>
+                </div>
+                <button
+                  class="hero-about__toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="hero-about-more"
+                  aria-label="Expand about"
+                >
+                  <span class="hero-about__mark" aria-hidden="true">+</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
-      <section class="home-work" id="work" aria-label="Selected work">
-        <div class="home-work__head" data-reveal style="--reveal-delay: 180ms">
-          <p class="section-label">Selected work</p>
+      <section class="home-work" id="work" aria-label="Works">
+        <div class="home-work__head">
+          <div class="home-work__works-slot" aria-hidden="true"></div>
           <p class="section-count">${pad(1)} — ${pad(featured.length)}</p>
         </div>
         <div class="work-grid">
@@ -110,43 +157,51 @@ function renderHome() {
 }
 
 renderHome()
+const lenis = initSmoothScroll()
 initPageTransitions()
 initReveals()
-initFloralParallax()
+initHeroBloom()
+initHeroCopy()
+initHeroAbout()
+initSectionHandoff()
 initCursor()
-initMorePreview()
+
+const scrollToWork = () => {
+  const el = document.getElementById('work')
+  if (!el) return
+  if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.15 })
+  else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+document.querySelector('.hero-works')?.addEventListener('click', (e) => {
+  e.preventDefault()
+  scrollToWork()
+})
 
 const preferReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 if (!preferReduce) {
-  const lines = document.querySelectorAll('.home-hero__title span')
-  if (lines.length) {
-    gsap.fromTo(
-      lines,
-      { y: 36, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.05, stagger: 0.12, ease: 'power3.out', delay: 0.05 },
-    )
-  }
-  gsap.fromTo(
-    '.home-hero__sub',
-    { y: 16, opacity: 0 },
-    { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', delay: 0.28 },
-  )
   gsap.fromTo(
     '.site-nav',
     { y: -12, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' },
   )
-  gsap.fromTo(
-    '.home-hero__floral',
-    { scale: 0.92, opacity: 0 },
-    { scale: 1, opacity: 0.72, duration: 1.4, ease: 'power2.out', delay: 0.15 },
-  )
 }
 
 markPageReady()
 
-if (location.hash === '#work') {
-  requestAnimationFrame(() => {
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-  })
+// Keep reloads at the hero. #work should only jump when arriving from a link.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+const navEntry = performance.getEntriesByType?.('navigation')?.[0] as
+  | PerformanceNavigationTiming
+  | undefined
+const isReload = navEntry?.type === 'reload'
+
+if (isReload) {
+  if (location.hash) {
+    history.replaceState(null, '', `${location.pathname}${location.search}`)
+  }
+  window.scrollTo(0, 0)
+} else if (location.hash === '#work') {
+  requestAnimationFrame(() => scrollToWork())
 }

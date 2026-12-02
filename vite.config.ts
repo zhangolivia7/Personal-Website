@@ -9,6 +9,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         project: resolve(__dirname, 'project.html'),
         work: resolve(__dirname, 'work.html'),
+        resume: resolve(__dirname, 'resume/index.html'),
       },
     },
   },

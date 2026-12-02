@@ -13,17 +13,18 @@ export function floralMarkup(extraClass = '') {
   return `<div class="floral ${extraClass}" aria-hidden="true">${FLORAL}</div>`
 }
 
-export function navMarkup(opts: { active?: 'work' | 'none'; talkLabel?: string } = {}) {
+export function navMarkup(opts: { active?: 'work' | 'resume' | 'none'; talkLabel?: string } = {}) {
   const talk = opts.talkLabel ?? 'Say hello'
-  const workClass = opts.active === 'work' ? 'nav-link' : 'nav-link'
+  const workClass = opts.active === 'work' ? 'nav-link is-active' : 'nav-link'
+  const resumeClass =
+    opts.active === 'resume' ? 'nav-link is-active' : 'nav-link nav-link--muted'
   return `
     <header class="site-nav">
-      <a class="site-nav__brand" href="./">${SITE.nameLower}</a>
+      <div class="site-nav__backdrop" aria-hidden="true"></div>
+      <a class="site-nav__brand" href="${import.meta.env.BASE_URL}">${SITE.nameLower}</a>
       <nav class="site-nav__links" aria-label="Primary">
-        <a class="${workClass}" href="./#work">Work</a>
-        <a class="nav-link nav-link--muted arrow-link" href="${SITE.resume}" target="_blank" rel="noopener">
-          Résumé <span class="arrow-link__glyph" aria-hidden="true">↗</span>
-        </a>
+        <a class="${workClass}" href="${import.meta.env.BASE_URL}#work">Work</a>
+        <a class="${resumeClass}" href="${SITE.resume}">Résumé</a>
         <a class="nav-link nav-link--accent arrow-link" href="${SITE.email}">
           ${talk} <span class="arrow-link__glyph" aria-hidden="true">↗</span>
         </a>
@@ -34,9 +35,9 @@ export function navMarkup(opts: { active?: 'work' | 'none'; talkLabel?: string }
 
 export function footerCtaMarkup() {
   return `
-    <section class="site-footer home-contact" id="contact" data-reveal>
-      <hr class="hairline" />
-      <div class="site-footer__cta">
+    <section class="site-footer home-contact" id="contact">
+      <hr class="hairline" data-reveal />
+      <div class="site-footer__cta" data-reveal>
         <div class="site-footer__copy">
           <h2>Have a good problem?</h2>
           <p>Let’s make something of it.</p>
@@ -45,7 +46,7 @@ export function footerCtaMarkup() {
           Say hello <span class="arrow-link__glyph" aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="site-footer__meta">
+      <div class="site-footer__meta" data-reveal>
         <p class="copyright">© ${SITE.year} ${SITE.name}</p>
         <a class="arrow-link" href="${SITE.github}" target="_blank" rel="noopener">
           GitHub <span class="arrow-link__glyph" aria-hidden="true">↗</span>

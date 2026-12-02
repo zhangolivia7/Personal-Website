@@ -133,10 +133,7 @@ function renderStory(project: Project) {
             <h1 class="project-identity__name">${escapeHtml(project.name)}</h1>
             <p class="project-identity__tagline">${escapeHtml(story.tagline)}</p>
           </div>
-          <div>
-            <p class="toc-label">In this project</p>
-            <nav class="toc" aria-label="On this page">${tocHtml}</nav>
-          </div>
+          <nav class="toc" aria-label="On this page">${tocHtml}</nav>
           <hr class="hairline" />
           <div class="project-facts">
             <div>

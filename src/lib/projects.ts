@@ -38,6 +38,8 @@ export type Project = {
   id: string
   name: string
   timeline: string
+  /** Short display year for lists, e.g. "2024" or "2024–25" */
+  year: string
   role: string
   hook: string
   disciplines: string
@@ -52,7 +54,8 @@ export const SITE = {
   name: 'Olivia Zhang',
   nameLower: 'olivia zhang',
   email: 'mailto:zhangolivia7@gmail.com',
-  resume: `${BASE}assets/resume.pdf`,
+  resume: `${BASE}resume/`,
+  resumePdf: `${BASE}assets/resume.pdf`,
   github: 'https://github.com/zhangolivia7',
   linkedin: 'https://www.linkedin.com/in/oliviaszhang',
   year: 2026,
@@ -63,6 +66,7 @@ export const PROJECTS: Project[] = [
     id: 'capys-journey',
     name: "Capy's Journey",
     timeline: 'Summer 2025 – Present',
+    year: '2025',
     role: 'Co-founder & CPTO',
     hook: 'Building better screen time for kids. Gamified mindfulness backed by Rocket Money, working with schools and clinics.',
     disciplines: 'Product design · Full-stack',
@@ -134,6 +138,7 @@ export const PROJECTS: Project[] = [
     id: 'bitcamp',
     name: 'Bitcamp 2026',
     timeline: 'Oct 2024 – Present',
+    year: '2026',
     role: 'Design Director',
     hook: 'Directed design for Bitcamp 2026 — sending hackers to explore the unknown.',
     disciplines: 'Design direction · Brand',
@@ -206,6 +211,7 @@ export const PROJECTS: Project[] = [
     id: 'trachsense',
     name: 'TrachSense',
     timeline: 'Sep 2024 – May 2025',
+    year: '2024–25',
     role: 'Frontend Engineer',
     hook: 'Remote CO₂ monitoring for tracheostomy patients with Children’s National Hospital.',
     disciplines: 'Frontend · Healthtech',
@@ -217,6 +223,7 @@ export const PROJECTS: Project[] = [
     id: 'den',
     name: 'Den',
     timeline: 'Jun 2024 – Aug 2024',
+    year: '2024',
     role: 'Solo builder',
     hook: 'A panic-attack companion app — breathing, meditation, and fidget tools.',
     disciplines: 'Product · Mobile',
@@ -228,6 +235,7 @@ export const PROJECTS: Project[] = [
     id: 'ctrl-see',
     name: 'Ctrl-See',
     timeline: '2024',
+    year: '2024',
     role: 'Builder',
     hook: 'Experimenting with playful web interactions and visual systems.',
     disciplines: 'Interaction · Web',
@@ -239,6 +247,7 @@ export const PROJECTS: Project[] = [
     id: 'shellseek',
     name: 'ShellSeek',
     timeline: '2024',
+    year: '2024',
     role: 'Builder',
     hook: 'A coastal discovery experience built for exploration.',
     disciplines: 'Product · Design',

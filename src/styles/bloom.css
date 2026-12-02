@@ -1,0 +1,227 @@
+/* Figma header squiggle — pink → green draw animation */
+
+.bloom {
+  position: fixed;
+  z-index: 0; /* behind hero glass blur, text, and works cards */
+  pointer-events: none;
+  top: 52vh;
+  right: max(-48px, calc(var(--pad-x) - 140px));
+  width: min(920px, 78vw);
+  height: min(760px, 88vh);
+  transform: translateY(-48%);
+}
+
+.bloom__stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+}
+
+.bloom__sculpture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-3deg) rotateY(5deg);
+  transform-origin: 60% 55%;
+}
+
+.bloom__svg {
+  position: absolute;
+  inset: 2% 0 0;
+  width: 100%;
+  height: 96%;
+  overflow: visible;
+  filter: saturate(108%);
+}
+
+.bloom__shadow,
+.bloom__main,
+.bloom__shine {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bloom__shadow {
+  stroke: rgba(129, 35, 82, 0.2);
+  stroke-width: 104;
+  transform: translate(10px, 22px);
+  filter: blur(18px);
+}
+
+.bloom__main {
+  stroke: url(#bloom-grad);
+  stroke-width: 96;
+  stroke-dasharray: 1700;
+  stroke-dashoffset: 1700;
+  filter: url(#bloom-depth);
+}
+
+.bloom.is-drawing .bloom__main {
+  animation: bloom-draw 1.55s cubic-bezier(0.65, 0, 0.2, 1) 0.1s forwards;
+}
+
+.bloom.is-bloomed .bloom__main {
+  stroke-dashoffset: 0;
+}
+
+.bloom__shine {
+  stroke: url(#bloom-shine);
+  stroke-width: 14;
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.bloom.is-drawing .bloom__shine {
+  animation: bloom-shine 0.7s ease 1.25s forwards;
+}
+
+.bloom.is-bloomed .bloom__shine {
+  opacity: 0.78;
+}
+
+.bloom__orb {
+  position: absolute;
+  display: block;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(1px);
+  transform: translateZ(-35px);
+  opacity: 0;
+  scale: 0.4;
+}
+
+.bloom.is-drawing .bloom__orb--pink {
+  animation: bloom-orb 0.7s ease 1.15s forwards;
+}
+
+.bloom.is-drawing .bloom__orb--green {
+  animation: bloom-orb 0.7s ease 1.28s forwards;
+}
+
+.bloom.is-bloomed .bloom__orb {
+  opacity: 1;
+  scale: 1;
+}
+
+.bloom__orb--pink {
+  top: 17%;
+  right: 17%;
+  width: 96px;
+  height: 96px;
+  background: radial-gradient(circle at 32% 28%, #ffd8e8, #ed4a9c 68%, #b62c70);
+  box-shadow:
+    inset -12px -15px 24px rgba(116, 20, 66, 0.18),
+    0 20px 34px rgba(199, 54, 124, 0.2);
+}
+
+.bloom__orb--green {
+  right: 2%;
+  bottom: 18%;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 25%, #efffa8, #c8e56e 65%, #7e9b2d);
+  box-shadow:
+    inset -10px -12px 20px rgba(72, 92, 18, 0.2),
+    0 16px 28px rgba(145, 178, 52, 0.24);
+}
+
+.bloom__glow {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(65px);
+  opacity: 0.48;
+}
+
+.bloom__glow--pink {
+  top: 12%;
+  right: 8%;
+  width: 55%;
+  height: 52%;
+  background: #ff84bc;
+}
+
+.bloom__glow--green {
+  right: 18%;
+  bottom: 8%;
+  width: 34%;
+  height: 28%;
+  background: #d9ee79;
+}
+
+@keyframes bloom-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bloom-shine {
+  to {
+    opacity: 0.78;
+  }
+}
+
+@keyframes bloom-orb {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .bloom {
+    width: min(720px, 88vw);
+    height: min(560px, 72vh);
+    right: max(-56px, calc(var(--pad-x) - 100px));
+  }
+
+  .bloom__orb--pink {
+    width: 72px;
+    height: 72px;
+  }
+
+  .bloom__orb--green {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (max-width: 560px) {
+  .bloom {
+    width: min(100%, 380px);
+    height: 320px;
+    top: 12%;
+    right: -40px;
+    transform: none;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom.is-drawing .bloom__main,
+  .bloom.is-drawing .bloom__shine,
+  .bloom.is-drawing .bloom__orb {
+    animation: none;
+  }
+
+  .bloom__main {
+    stroke-dashoffset: 0;
+  }
+
+  .bloom__shine {
+    opacity: 0.78;
+  }
+
+  .bloom__orb {
+    opacity: 1;
+    scale: 1;
+  }
+}
