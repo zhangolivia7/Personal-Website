@@ -1,8 +1,13 @@
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   getNextProject,
   getProject,
   SITE,
+  type CaseStory,
   type Project,
+  type StoryBlock,
+  type StorySection,
 } from './lib/projects'
 import { floralMarkup, navMarkup, projectFooterMarkup } from './lib/site-chrome'
 import {
@@ -12,7 +17,10 @@ import {
   initScrollSpy,
 } from './lib/motion'
 import { initPageTransitions, markPageReady } from './lib/page-transition'
+import { initLightbox } from './lib/lightbox'
 import './styles/project.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 function escapeHtml(s: string) {
   return s
@@ -20,6 +28,10 @@ function escapeHtml(s: string) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
+}
+
+function pad(n: number) {
+  return String(n).padStart(2, '0')
 }
 
 function renderSimple(project: Project) {
@@ -64,29 +76,107 @@ function renderSimple(project: Project) {
   `
 }
 
-function renderStory(project: Project) {
-  const story = project.story!
-  const next = story.nextId ? getProject(story.nextId) : getNextProject(project.id)
-
-  const toc = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'build', label: 'Build' },
-    { id: 'takeaways', label: 'Takeaways' },
-  ]
-
-  const tocHtml = toc
+/** Scroll-driven before/after: the sketch is the base, the v1 wipes over it as you scroll. */
+function renderCompare(block: Extract<StoryBlock, { type: 'compare' }>) {
+  const steps = block.steps
     .map(
-      (item, i) => `
-      <a class="toc__item${i === 0 ? ' is-active' : ''}" href="#${item.id}">
-        <span class="toc__num">${String(i + 1).padStart(2, '0')}</span>
-        <span>${item.label}</span>
-      </a>
-    `,
+      (step, i) => `
+        <div class="compare__step${i === 0 ? ' is-active' : ''}">
+          <p class="compare__count">${pad(i + 1)} / ${pad(block.steps.length)}</p>
+          <h3>${escapeHtml(step.title)}</h3>
+          <p>${escapeHtml(step.body)}</p>
+        </div>`,
     )
     .join('')
 
-  const experiencePoints = story.experience.points
+  return `
+    <div class="compare" data-compare>
+      <div class="compare__stage">
+        <figure class="compare__figure">
+          <div class="compare__media">
+            <img class="compare__img compare__img--before" src="${block.before.src}" alt="${escapeHtml(block.before.alt)}" />
+            <img class="compare__img compare__img--after" src="${block.after.src}" alt="${escapeHtml(block.after.alt)}" />
+            <span class="compare__handle" aria-hidden="true"></span>
+            <span class="compare__tag compare__tag--before">${escapeHtml(block.before.caption)}</span>
+            <span class="compare__tag compare__tag--after">${escapeHtml(block.after.caption)}</span>
+          </div>
+        </figure>
+        <div class="compare__copy">${steps}</div>
+      </div>
+    </div>
+  `
+}
+
+function renderBlock(block: StoryBlock): string {
+  switch (block.type) {
+    case 'text':
+      return `<p class="narrative__text">${escapeHtml(block.text)}</p>`
+    case 'items':
+      return `
+        <div class="narrative__items">
+          ${block.items
+            .map(
+              (item) => `
+            <div>
+              <p class="fact__label">${escapeHtml(item.label)}</p>
+              <h3>${escapeHtml(item.title)}</h3>
+              <p>${escapeHtml(item.body)}</p>
+            </div>`,
+            )
+            .join('')}
+        </div>`
+    case 'figure':
+      return `
+        <figure class="narrative__figure">
+          <img src="${block.src}" alt="${escapeHtml(block.alt)}" loading="lazy" />
+          <figcaption>${escapeHtml(block.caption)}</figcaption>
+        </figure>`
+    case 'stats':
+      return `
+        <div class="narrative__stats">
+          ${block.stats
+            .map(
+              (s) => `
+            <div>
+              <p class="narrative__stat-value">${escapeHtml(s.value)}</p>
+              <p class="narrative__stat-label">${escapeHtml(s.label)}</p>
+            </div>`,
+            )
+            .join('')}
+        </div>`
+    case 'quote':
+      return `
+        <figure class="narrative__quote">
+          <blockquote><p>${escapeHtml(block.text)}</p></blockquote>
+          <figcaption>${escapeHtml(block.attribution)}</figcaption>
+        </figure>`
+    case 'compare':
+      return renderCompare(block)
+  }
+}
+
+function renderNarrativeSections(sections: StorySection[]) {
+  return sections
+    .map(
+      (section, i) => `
+      <section class="project-section" id="${section.id}" data-reveal>
+        <hr class="hairline" />
+        <div class="project-section__head">
+          <span class="project-section__num">${pad(i + 1)}</span>
+          <h2 class="project-section__title">${escapeHtml(section.title)}</h2>
+        </div>
+        <div class="narrative">
+          ${section.blocks.map(renderBlock).join('')}
+        </div>
+      </section>
+    `,
+    )
+    .join('')
+}
+
+/** Original Overview / Experience / Build / Takeaways layout, used by stories without `sections`. */
+function renderLegacySections(project: Project, story: CaseStory) {
+  const experiencePoints = story.experience!.points
     .map(
       (p) => `
       <div>
@@ -97,7 +187,7 @@ function renderStory(project: Project) {
     )
     .join('')
 
-  const buildItems = story.build
+  const buildItems = story.build!
     .map(
       (b) => `
       <div>
@@ -109,11 +199,6 @@ function renderStory(project: Project) {
     )
     .join('')
 
-  const heroInner = `<img src="${story.heroImage}" alt="${escapeHtml(project.name)}" />`
-  const liveLink = story.heroEmbed
-    ? `<p class="showcase__live"><a class="arrow-link" href="${escapeHtml(story.heroEmbed)}" target="_blank" rel="noopener">View live site <span class="arrow-link__glyph" aria-hidden="true">↗</span></a></p>`
-    : ''
-
   const secondary = story.secondaryImage
     ? `
       <div class="experience-visual">
@@ -121,6 +206,94 @@ function renderStory(project: Project) {
       </div>
     `
     : `<div class="experience-visual" style="background:${project.frame}"></div>`
+
+  return `
+          <section class="project-section" id="overview" data-reveal>
+            <hr class="hairline" />
+            <div class="project-section__head">
+              <span class="project-section__num">01</span>
+              <h2 class="project-section__title">Overview</h2>
+            </div>
+            <div class="split-2">
+              <div>
+                <h3>The challenge</h3>
+                <p>${escapeHtml(story.overview!.challenge)}</p>
+              </div>
+              <div>
+                <h3>The direction</h3>
+                <p>${escapeHtml(story.overview!.direction)}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="project-section" id="experience" data-reveal>
+            <hr class="hairline" />
+            <div class="project-section__head">
+              <span class="project-section__num">02</span>
+              <h2 class="project-section__title">Experience</h2>
+            </div>
+            <div class="experience-row">
+              ${secondary}
+              <div class="experience-copy">${experiencePoints}</div>
+            </div>
+            <p class="experience-caption">${escapeHtml(story.experience!.caption)}</p>
+          </section>
+
+          <section class="project-section" id="build" data-reveal>
+            <hr class="hairline" />
+            <div class="project-section__head">
+              <span class="project-section__num">03</span>
+              <h2 class="project-section__title">Build</h2>
+            </div>
+            <div class="build-grid">${buildItems}</div>
+          </section>
+
+          <section class="project-section" id="takeaways" data-reveal>
+            <hr class="hairline" />
+            <div class="project-section__head">
+              <span class="project-section__num">04</span>
+              <h2 class="project-section__title">Takeaways</h2>
+            </div>
+            <div class="takeaway">
+              <h3>${escapeHtml(story.takeaway!.title)}</h3>
+              <p>${escapeHtml(story.takeaway!.body)}</p>
+            </div>
+          </section>
+  `
+}
+
+function renderStory(project: Project) {
+  const story = project.story!
+  const next = story.nextId ? getProject(story.nextId) : getNextProject(project.id)
+
+  const toc = story.sections
+    ? story.sections.map((s) => ({ id: s.id, label: s.title }))
+    : [
+        { id: 'overview', label: 'Overview' },
+        { id: 'experience', label: 'Experience' },
+        { id: 'build', label: 'Build' },
+        { id: 'takeaways', label: 'Takeaways' },
+      ]
+
+  const tocHtml = toc
+    .map(
+      (item, i) => `
+      <a class="toc__item${i === 0 ? ' is-active' : ''}" href="#${item.id}">
+        <span class="toc__num">${pad(i + 1)}</span>
+        <span>${escapeHtml(item.label)}</span>
+      </a>
+    `,
+    )
+    .join('')
+
+  const body = story.sections
+    ? renderNarrativeSections(story.sections)
+    : renderLegacySections(project, story)
+
+  const heroInner = `<img src="${story.heroImage}" alt="${escapeHtml(project.name)}" />`
+  const liveLink = story.heroEmbed
+    ? `<p class="showcase__live"><a class="arrow-link" href="${escapeHtml(story.heroEmbed)}" target="_blank" rel="noopener">View live site <span class="arrow-link__glyph" aria-hidden="true">↗</span></a></p>`
+    : ''
 
   return `
     <div class="site">
@@ -169,57 +342,7 @@ function renderStory(project: Project) {
             ${liveLink}
           </div>
 
-          <section class="project-section" id="overview" data-reveal>
-            <hr class="hairline" />
-            <div class="project-section__head">
-              <span class="project-section__num">01</span>
-              <h2 class="project-section__title">Overview</h2>
-            </div>
-            <div class="split-2">
-              <div>
-                <h3>The challenge</h3>
-                <p>${escapeHtml(story.overview.challenge)}</p>
-              </div>
-              <div>
-                <h3>The direction</h3>
-                <p>${escapeHtml(story.overview.direction)}</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="project-section" id="experience" data-reveal>
-            <hr class="hairline" />
-            <div class="project-section__head">
-              <span class="project-section__num">02</span>
-              <h2 class="project-section__title">Experience</h2>
-            </div>
-            <div class="experience-row">
-              ${secondary}
-              <div class="experience-copy">${experiencePoints}</div>
-            </div>
-            <p class="experience-caption">${escapeHtml(story.experience.caption)}</p>
-          </section>
-
-          <section class="project-section" id="build" data-reveal>
-            <hr class="hairline" />
-            <div class="project-section__head">
-              <span class="project-section__num">03</span>
-              <h2 class="project-section__title">Build</h2>
-            </div>
-            <div class="build-grid">${buildItems}</div>
-          </section>
-
-          <section class="project-section" id="takeaways" data-reveal>
-            <hr class="hairline" />
-            <div class="project-section__head">
-              <span class="project-section__num">04</span>
-              <h2 class="project-section__title">Takeaways</h2>
-            </div>
-            <div class="takeaway">
-              <h3>${escapeHtml(story.takeaway.title)}</h3>
-              <p>${escapeHtml(story.takeaway.body)}</p>
-            </div>
-          </section>
+          ${body}
 
           ${
             next
@@ -241,6 +364,56 @@ function renderStory(project: Project) {
   `
 }
 
+/** Drives each compare block's wipe and step text from the block's own scroll progress. */
+function initCompare() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const narrow = window.matchMedia('(max-width: 900px)').matches
+
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((root) => {
+    if (reduce || narrow) {
+      // No pinned scroll: show the finished v1 with all steps stacked.
+      root.classList.add('is-static')
+      root.style.setProperty('--p', '1')
+      return
+    }
+
+    const steps = [...root.querySelectorAll<HTMLElement>('.compare__step')]
+    const setProgress = (p: number) => {
+      root.style.setProperty('--p', p.toFixed(4))
+      const idx = Math.min(steps.length - 1, Math.floor(p * steps.length))
+      steps.forEach((el, i) => el.classList.toggle('is-active', i === idx))
+    }
+
+    const stage = root.querySelector<HTMLElement>('.compare__stage')!
+    let pinTop = 0
+    let stageH = 0
+
+    // Size the pinned run to the content (not the viewport) so the section
+    // sits flush with its neighbours, and keep the scroll distance short.
+    const layout = () => {
+      stageH = stage.offsetHeight
+      pinTop = Math.max(84, Math.round((window.innerHeight - stageH) / 2))
+      const run = Math.round(Math.min(window.innerHeight * 0.75, 620))
+      stage.style.top = `${pinTop}px`
+      root.style.height = `${stageH + run}px`
+    }
+    layout()
+
+    setProgress(0)
+    ScrollTrigger.create({
+      trigger: root,
+      start: () => `top top+=${pinTop}`,
+      end: () => `bottom top+=${pinTop + stageH}`,
+      invalidateOnRefresh: true,
+      onRefreshInit: layout,
+      onUpdate: (self) => setProgress(self.progress),
+    })
+  })
+
+  // Images can finish loading after first layout; re-measure once they do.
+  window.addEventListener('load', () => ScrollTrigger.refresh())
+}
+
 const params = new URLSearchParams(window.location.search)
 const id = params.get('id') || 'capys-journey'
 const project = getProject(id) ?? getProject('capys-journey')!
@@ -257,7 +430,22 @@ initPageTransitions()
 initReveals()
 initFloralParallax()
 initCursor()
+initLightbox([
+  { selector: '.showcase__media img' },
+  { selector: '.narrative__figure img' },
+  { selector: '.experience-visual img' },
+  { selector: '.project-simple__hero img' },
+  {
+    // Slider: expand whichever side is mostly showing.
+    selector: '.compare__media',
+    pick: (el) => {
+      const p = parseFloat(el.closest<HTMLElement>('.compare')?.style.getPropertyValue('--p') || '0')
+      return el.querySelector<HTMLImageElement>(p >= 0.5 ? '.compare__img--after' : '.compare__img--before')
+    },
+  },
+])
 if (project.story) {
+  initCompare()
   initScrollSpy('.toc__item', '.project-section')
   document.querySelectorAll<HTMLAnchorElement>('.toc__item[href^="#"]').forEach((link) => {
     link.addEventListener('click', (e) => {

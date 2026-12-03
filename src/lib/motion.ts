@@ -864,7 +864,7 @@ export function initFloralParallax(selector = '.floral') {
 export function initCursor() {
   if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
 
-  const HOVER_SEL = 'a, button, [role="button"], .work-card, .more-row, .toc__item, .next-project'
+  const HOVER_SEL = 'a, button, [role="button"], .work-card, .more-row, .toc__item, .next-project, [data-zoom]'
   const dot = document.createElement('div')
   dot.className = 'cursor-dot'
   document.body.appendChild(dot)
@@ -917,15 +917,28 @@ export function initScrollSpy(navSelector: string, sectionSelector: string) {
     links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`))
   }
 
+  // Track every section currently in the band, not just the ones that changed
+  // in this batch, so the active link follows the section still on screen.
+  const visibleRatios = new Map<string, number>()
+
   const io = new IntersectionObserver(
     (entries) => {
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-      const top = visible[0]
-      if (top?.target.id && map.has(top.target.id)) setActive(top.target.id)
+      entries.forEach((e) => {
+        if (e.isIntersecting) visibleRatios.set(e.target.id, e.intersectionRatio)
+        else visibleRatios.delete(e.target.id)
+      })
+      let bestId = ''
+      let bestRatio = -1
+      visibleRatios.forEach((ratio, id) => {
+        if (ratio > bestRatio && map.has(id)) {
+          bestId = id
+          bestRatio = ratio
+        }
+      })
+      if (bestId) setActive(bestId)
     },
-    { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] },
+    // Include 0 so very tall sections (e.g. the pinned before/after) still register
+    { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.1, 0.35, 0.6] },
   )
 
   sections.forEach((s) => io.observe(s))

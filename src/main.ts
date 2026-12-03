@@ -113,7 +113,7 @@ function renderHome() {
                     <span class="hero-about__fill">currently&nbsp;</span><span class="hero-about__key">studying at UMD</span>
                   </p>
                   <p class="hero-about__line">
-                    <span class="hero-about__fill">and a&nbsp;</span><span class="hero-about__key">founder</span><span class="hero-about__fill">&nbsp;building products people use</span>
+                    <span class="hero-about__fill">and a&nbsp;</span><span class="hero-about__key">founder</span> <span class="hero-about__fill">building products people use</span>
                   </p>
                 </div>
                 <button

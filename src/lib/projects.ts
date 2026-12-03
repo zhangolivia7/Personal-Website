@@ -11,6 +11,37 @@ export type CaseBuildItem = {
   body: string
 }
 
+export type StoryItem = {
+  label: string
+  title: string
+  body: string
+}
+
+export type StoryFigure = {
+  src: string
+  alt: string
+  caption: string
+}
+
+export type StoryBlock =
+  | { type: 'text'; text: string }
+  | { type: 'items'; items: StoryItem[] }
+  | { type: 'figure'; src: string; alt: string; caption: string }
+  | { type: 'stats'; stats: { value: string; label: string }[] }
+  | { type: 'quote'; text: string; attribution: string }
+  | {
+      type: 'compare'
+      before: StoryFigure
+      after: StoryFigure
+      steps: { title: string; body: string }[]
+    }
+
+export type StorySection = {
+  id: string
+  title: string
+  blocks: StoryBlock[]
+}
+
 export type CaseStory = {
   indexLabel: string
   tagline: string
@@ -24,13 +55,15 @@ export type CaseStory = {
   heroEmbed?: string
   secondaryImage?: string
   secondaryCaption?: string
-  overview: { challenge: string; direction: string }
-  experience: {
+  /** Narrative layout. When set, the page renders these sections instead of the legacy blocks. */
+  sections?: StorySection[]
+  overview?: { challenge: string; direction: string }
+  experience?: {
     points: CaseExperiencePoint[]
     caption: string
   }
-  build: CaseBuildItem[]
-  takeaway: { title: string; body: string }
+  build?: CaseBuildItem[]
+  takeaway?: { title: string; body: string }
   nextId?: string
 }
 
@@ -78,59 +111,148 @@ export const PROJECTS: Project[] = [
       indexLabel: 'PERSONAL PROJECT / 01',
       tagline: 'Better screen time,\nbuilt with care.',
       kicker: 'PRODUCT DESIGN × ENGINEERING',
-      headline: ['Designed against', 'addiction loops.'],
+      headline: ['Mindfulness for kids,', 'built like a game.'],
       summary:
-        'A mindfulness app for kids that rewards practice over grinding — shipping on mobile, in classrooms, and with clinicians.',
+        'A mindfulness app for kids that rewards practice over grinding. From a cold DM to the App Store, and now expanding into clinics and classrooms.',
       roleLines: ['Co-founder & CPTO', 'Product · Engineering'],
       stackLines: ['Unity / C#', 'Firebase · Next.js'],
       heroImage: `${BASE}redesign/case-capy/hero.png`,
       heroCaption: 'The world map',
       secondaryImage: `${BASE}redesign/case-capy/carousel-world.png`,
       secondaryCaption: 'Regions, lessons, and carrot rewards — synced through Firestore.',
-      overview: {
-        challenge:
-          "Kids' apps drive retention with streak guilt and loot loops, which undermines a mindfulness product. Selling into schools adds a second problem: children's data means consent and privacy reviews that stall pilots.",
-        direction:
-          'Design against addiction, keep Classroom free of child accounts, and ship three products on one shared backend.',
-      },
-      experience: {
-        points: [
-          {
-            title: 'Designed against addiction',
-            body: 'Capy never regresses, rewards practice over grinding, and missed days carry no penalty.',
-          },
-          {
-            title: 'Classroom with zero child data',
-            body: 'Teachers project lessons to the whole class with no student accounts — removing COPPA complexity.',
-          },
-          {
-            title: 'Three products, one backend',
-            body: 'App, Classroom, and Clinician Dashboard ship independently on a shared Firebase project.',
-          },
-        ],
-        caption: 'Practice that feels kind — progress without punishment.',
-      },
-      build: [
+      sections: [
         {
-          label: 'CLIENT',
-          title: 'Unity / C#',
-          body: 'Six themed regions and ~45 lessons, with progress and rewards synced through Firestore.',
+          id: 'origin',
+          title: 'Origin',
+          blocks: [
+            {
+              type: 'text',
+              text: 'It started with a cold DM on LinkedIn from a neuroscience student at UMD who was building a mindfulness app for kids. At the time, I didn’t even know what mindfulness was. But I quickly realized how important it is for people as a whole, especially the younger generation. There were plenty of mental health and mindfulness resources for adults, but almost nothing for kids. So why not start early?',
+            },
+          ],
         },
         {
-          label: 'DATA',
-          title: 'Firebase',
-          body: 'Campaigns and quests evaluated in Cloud Functions, feeding a separate Clinician Dashboard.',
+          id: 'design',
+          title: 'From sketch to v1',
+          blocks: [
+            {
+              type: 'compare',
+              before: {
+                src: `${BASE}redesign/case-capy/journey-sketches.png`,
+                alt: 'Hand-drawn sketches of the Capy’s Journey screens',
+                caption: 'Sketch',
+              },
+              after: {
+                src: `${BASE}redesign/case-capy/journey-v1.png`,
+                alt: 'High-fidelity v1 screens for Capy’s Journey',
+                caption: 'V1',
+              },
+              steps: [
+                {
+                  title: 'The idea',
+                  body: 'A mindfulness app where kids move through bite-sized meditations level by level to earn carrots, then spend them customizing their own capybara. Daily activities like breathwork and gratitude help the skills stick.',
+                },
+                {
+                  title: 'Inspired by games',
+                  body: 'The learning style borrows from Duolingo and mobile games. Most competitor apps were built for adults, so we designed for kids from the start. After a couple of weeks of design iterations, the layouts tightened up.',
+                },
+                {
+                  title: 'Reaching v1',
+                  body: 'That became our v1 design, and our developer built it into a working prototype in Unity.',
+                },
+              ],
+            },
+          ],
         },
         {
-          label: 'WEB',
-          title: 'Next.js / Vercel',
-          body: 'Marketing and classroom surfaces that share the same product story.',
+          id: 'launch',
+          title: 'Launch',
+          blocks: [
+            {
+              type: 'text',
+              text: 'The Unity prototype was enough to get us into The Mokhtarzada Hatchery, the startup accelerator at UMD, where we were mentored by the founders of Rocket Money. Their two main critiques were:',
+            },
+            {
+              type: 'items',
+              items: [
+                {
+                  label: 'Critique 01',
+                  title: 'Target younger kids',
+                  body: 'Our market was originally under 18. They suggested targeting younger kids so we could market to parents.',
+                },
+                {
+                  label: 'Critique 02',
+                  title: 'Launch as soon as possible',
+                  body: 'Get on the App Store quickly and iterate on real customer feedback.',
+                },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'So we went all in. We narrowed the age brackets to focus on kids aged 4–13 and pushed through the remaining dev work. Around this time, our CTO had to step down, so I picked up the slack and built both the design and development as CPTO. Early in 2026, we beta tested with more than 120 kids at Sinai Hospital & Horizon Day Camp, which gave us the final updates before launch. In April, we were finally approved and launched on the App Store.',
+            },
+            {
+              type: 'figure',
+              src: `${BASE}redesign/case-capy/app-store.png`,
+              alt: 'Capy’s Journey App Store listing',
+              caption: 'Capy’s Journey on the App Store',
+            },
+          ],
+        },
+        {
+          id: 'impact',
+          title: 'Impact',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Since launch, we’ve grown to 125+ guided meditations, with over 3,000 minutes of content and hundreds of downloads. User data has driven major changes to the app.',
+            },
+            {
+              type: 'stats',
+              stats: [
+                { value: '125+', label: 'guided meditations' },
+                { value: '3,000+', label: 'minutes of content' },
+                { value: 'Hundreds', label: 'of downloads' },
+                { value: '120+', label: 'kids in beta' },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'Testimonials like this are what keep me motivated to build.',
+            },
+            {
+              type: 'quote',
+              text: 'My daughter, who is 9 years old, is struggling with chronic pain, and we’ve been using Capy’s Journey to help her calm her mind and get some relief. Thank you for making this. It’s wonderful, and she loves it so much. She can’t wait to earn carrots every day.',
+              attribution: 'Parent of a Capy’s Journey user',
+            },
+          ],
+        },
+        {
+          id: 'next',
+          title: 'What’s next',
+          blocks: [
+            {
+              type: 'text',
+              text: 'We’ve found gaps in child clinics and elementary schools that Capy’s Journey can fill. That led us to expand into two more products:',
+            },
+            {
+              type: 'items',
+              items: [
+                {
+                  label: 'For clinicians',
+                  title: 'Capy Care',
+                  body: 'A dashboard service that lets clinicians assign at-home mindfulness practice that shows up in the app.',
+                },
+                {
+                  label: 'For classrooms',
+                  title: 'Capy’s Classroom',
+                  body: 'A simpler web version of the app that helps teachers bring bite-sized mindfulness into their curriculum.',
+                },
+              ],
+            },
+          ],
         },
       ],
-      takeaway: {
-        title: 'Keep v1 honest.',
-        body: 'Manual solutions now where they unblock pilots — Stripe invoicing, console content entry — with automation documented for later. The next step is listening to schools and clinics.',
-      },
       nextId: 'bitcamp',
     },
   },
