@@ -90,6 +90,7 @@ export function initPageTransitions() {
     absoluteUrl('./'),
     absoluteUrl('./project.html?id=capys-journey'),
     absoluteUrl('./project.html?id=bitcamp'),
+    absoluteUrl('./project.html?id=gather'),
   ].filter((href) => {
     const a = href.replace(/\/index\.html$/, '/').replace(/\/$/, '')
     const b = location.href.replace(/\/index\.html$/, '/').replace(/\/$/, '')

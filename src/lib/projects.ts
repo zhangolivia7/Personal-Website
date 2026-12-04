@@ -27,6 +27,7 @@ export type StoryBlock =
   | { type: 'text'; text: string }
   | { type: 'items'; items: StoryItem[] }
   | { type: 'figure'; src: string; alt: string; caption: string }
+  | { type: 'phones'; phones: { src: string; alt: string }[]; caption: string }
   | { type: 'stats'; stats: { value: string; label: string }[] }
   | { type: 'quote'; text: string; attribution: string }
   | {
@@ -53,6 +54,8 @@ export type CaseStory = {
   heroImage: string
   heroCaption: string
   heroEmbed?: string
+  /** Replace the hero image with a coded demo inside a dotted gray frame. */
+  heroDemo?: 'gather'
   secondaryImage?: string
   secondaryCaption?: string
   /** Narrative layout. When set, the page renders these sections instead of the legacy blocks. */
@@ -102,13 +105,13 @@ export const PROJECTS: Project[] = [
     year: '2025',
     role: 'Co-founder & CPTO',
     hook: 'Building better screen time for kids. Gamified mindfulness backed by Rocket Money, working with schools and clinics.',
-    disciplines: 'Product design · Full-stack',
+    disciplines: 'CPTO',
     cardImage: `${BASE}redesign/work-capy-card.png`,
     accent: '#526448',
     frame: '#e8ecdf',
     featured: true,
     story: {
-      indexLabel: 'PERSONAL PROJECT / 01',
+      indexLabel: 'STARTUP / 01',
       tagline: 'Better screen time,\nbuilt with care.',
       kicker: 'PRODUCT DESIGN × ENGINEERING',
       headline: ['Mindfulness for kids,', 'built like a game.'],
@@ -263,7 +266,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     role: 'Design Director',
     hook: 'Directed design for Bitcamp 2026 — sending hackers to explore the unknown.',
-    disciplines: 'Design direction · Brand',
+    disciplines: 'Design team',
     cardImage: `${BASE}redesign/work-bitcamp-card.png`,
     accent: '#6b4f63',
     frame: '#f1e5eb',
@@ -326,6 +329,152 @@ export const PROJECTS: Project[] = [
         title: 'One story, many surfaces.',
         body: 'When brand and product design share a single narrative, every touchpoint reinforces the feeling of exploration — without reinventing the look for each channel.',
       },
+      nextId: 'gather',
+    },
+  },
+  {
+    id: 'gather',
+    name: 'Gather',
+    timeline: '2025',
+    year: '2025',
+    role: 'Design engineer',
+    hook: 'A matching system with a group chat built in, so matches turn into plans.',
+    disciplines: 'Design engineering · Mobile',
+    cardImage: `${BASE}redesign/work-gather-card.png`,
+    accent: '#2f6bff',
+    frame: '#e4eeff',
+    featured: true,
+    story: {
+      indexLabel: 'STARTUP / 03',
+      tagline: 'Matching people,\nthen getting plans moving.',
+      kicker: 'DESIGN × ENGINEERING',
+      headline: ['Gather: where the plans', 'make it out of the group chat.'],
+      summary:
+        'Gather was a startup building a matching system with a group chat on top, so a match could turn into a plan. I was the design engineer, and I designed and built the app, including the agent in the thread and the matching system. The company has since pivoted to a different product.',
+      roleLines: ['Design engineer', 'Design · Engineering'],
+      stackLines: ['Figma', 'Mobile UI'],
+      heroImage: `${BASE}redesign/case-gather/hero.png`,
+      heroDemo: 'gather',
+      heroCaption: 'Planning a hangout with Concierge',
+      sections: [
+        {
+          id: 'problem',
+          title: 'The problem',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Hinge and Tinder are built around a single match. You swipe, you match, and then you start a chat. Those chats often never go anywhere. Nobody suggests a plan, nobody knows what is nearby, and the conversation fades out. The apps help people meet, but they stop right before anything actually happens.',
+            },
+          ],
+        },
+        {
+          id: 'approach',
+          title: 'Why plans, not just matches',
+          blocks: [
+            {
+              type: 'text',
+              text: 'The goal was for a match to end in a plan. Each decision below came from that.',
+            },
+            {
+              type: 'items',
+              items: [
+                {
+                  label: 'Decision 01',
+                  title: 'Group chat next to the matches',
+                  body: 'Matching alone does not get anyone out the door. Plans already happen in group chats, and they also stall there. So the group chat sits right beside the matches, and a match can become a hangout without leaving the app.',
+                },
+                {
+                  label: 'Decision 02',
+                  title: 'An agent in the thread',
+                  body: 'Concierge was meant to feel like another member of the group. It is easy to reach, so anyone can ask it something, and it joins the conversation when it has something useful to add. The plan gets made in the same place people are already talking.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'concierge',
+          title: 'Meet Concierge',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Concierge listens for what people actually want, like a craving, a dietary note, or the mood of the group, and suggests a spot. The group can vote on it, or ask Concierge directly to set up the plan: the place, the deal, the time.',
+            },
+            {
+              type: 'phones',
+              caption: 'Concierge joins the thread, offers a poll, and drops in a place.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-gather/onboarding-plans.png`,
+                  alt: 'Gather onboarding: plan a hangout in minutes, with Concierge offering a poll',
+                },
+                {
+                  src: `${BASE}redesign/case-gather/poll.png`,
+                  alt: 'Group chat where Concierge notes preferences and suggests a poll for Saturday dinner',
+                },
+                {
+                  src: `${BASE}redesign/case-gather/onboarding-concierge.png`,
+                  alt: 'Gather onboarding introducing Concierge, a personal planning agent',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'matching',
+          title: 'The matching system',
+          blocks: [
+            {
+              type: 'text',
+              text: 'The hardest part of the project was the matching system. It had to connect people nearby who were looking for the same kind of plan, whether that was friends or dating, and keep those connections useful. A match only matters if you can act on it, so location shaped the whole system: the matches and the map of nearby places sit next to the chat, and a suggestion is somewhere you can actually walk to.',
+            },
+            {
+              type: 'phones',
+              caption: 'A map of nearby places and a match card for someone close by.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-gather/map.png`,
+                  alt: 'Gather map of nearby places, with a ramen spot half a mile away',
+                },
+                {
+                  src: `${BASE}redesign/case-gather/matches.png`,
+                  alt: 'Gather match card for someone nearby, here for friends and dating',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'after',
+          title: 'From match to plan to review',
+          blocks: [
+            {
+              type: 'text',
+              text: 'After the hangout, people rate how it went. That closes the loop from match to plan to review, and it is the signal that tells the app whether the suggestion was worth making.',
+            },
+            {
+              type: 'phones',
+              caption: 'The review after a hangout at the place Concierge suggested.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-gather/review.png`,
+                  alt: 'Post-hangout review after the group visited the place Concierge suggested',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'outcome',
+          title: 'Where it went',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Gather has since pivoted to a different product. The work on this version got me into several YC interviews and drew interest from investors. I wrapped up my time at Gather when the semester started.',
+            },
+          ],
+        },
+      ],
       nextId: 'trachsense',
     },
   },

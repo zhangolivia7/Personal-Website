@@ -1,20 +1,36 @@
 @import './site.css';
 
+/* Top nav stays put while the page scrolls (--nav-h is measured in project.ts) */
+.site--project .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s var(--ease);
+}
+
+.site--project .site-nav.is-stuck {
+  border-bottom-color: var(--line);
+}
+
 .project-layout {
+  --layout-pad-top: 44px;
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
-  padding: 44px var(--pad-x) 64px;
+  padding: var(--layout-pad-top) var(--pad-x) 64px;
   align-items: start;
 }
 
+/* Pinned exactly where it starts, just under the nav, so it never shifts */
 .project-side {
   position: sticky;
-  top: 28px;
+  top: calc(var(--nav-h, 92px) + var(--layout-pad-top));
   display: flex;
   flex-direction: column;
   gap: 32px;
-  max-height: calc(100vh - 48px);
+  max-height: calc(100vh - var(--nav-h, 92px) - var(--layout-pad-top) - 24px);
   overflow: auto;
   scrollbar-width: none;
 }
@@ -223,7 +239,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  scroll-margin-top: 32px;
+  scroll-margin-top: calc(var(--nav-h, 92px) + 24px);
 }
 
 .project-section__head {
@@ -392,6 +408,35 @@
   color: var(--muted);
 }
 
+.narrative__phones {
+  margin: 8px 0 0;
+}
+
+.narrative__phones-row {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  padding: 28px 20px 22px;
+  border-radius: 6px;
+  background: #e5e6e2;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.narrative__phones img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(41, 45, 38, 0.14);
+}
+
+.narrative__phones figcaption {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
 .narrative__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -449,7 +494,7 @@
 
 .compare__stage {
   position: sticky;
-  top: 84px;
+  top: calc(var(--nav-h, 92px) + 16px);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -774,6 +819,18 @@
   .split-2,
   .build-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .narrative__phones-row {
+    grid-template-columns: repeat(var(--n, 3), minmax(148px, 1fr));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .narrative__phones img {
+    scroll-snap-align: start;
   }
 }
 

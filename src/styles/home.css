@@ -135,8 +135,8 @@
   -webkit-backdrop-filter: blur(14px) saturate(138%);
   backdrop-filter: blur(14px) saturate(138%);
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, #000 72%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent);
 }
 
 .home-hero__text {
@@ -307,8 +307,8 @@ body > .hero-lead {
 
 .hero-works {
   display: inline-flex;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: baseline;
+  gap: 0.18em;
   margin-top: 0;
   color: var(--ink-strong);
   font-size: clamp(42px, 5.5vw, 72px);
@@ -327,12 +327,13 @@ body > .hero-lead {
 }
 
 .hero-works__count {
-  margin-top: 0.2em;
   color: var(--muted);
-  font-size: 0.38em;
-  font-weight: 500;
+  font-size: 0.42em;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
+  position: relative;
+  top: -0.7em;
 }
 
 .hero-works-anchor {
@@ -385,8 +386,8 @@ body > .hero-lead {
 
 .work-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
   align-items: start;
 }
 
@@ -401,6 +402,11 @@ body > .hero-lead {
 
 .work-card--offset {
   padding-top: clamp(40px, 8vw, 104px);
+}
+
+/* Gather: full column width and square, so the phone has room to read. */
+.work-card--demo .work-card__frame {
+  aspect-ratio: 1 / 1;
 }
 
 .work-card__frame {
@@ -426,6 +432,14 @@ body > .hero-lead {
   background: var(--window);
   box-shadow: 0 18px 40px rgba(41, 45, 38, 0.06);
   transition: transform 0.7s var(--ease);
+}
+
+/* Gather: coded demo on a gray dotted board, inside the same white window as the others */
+.work-card__media--demo {
+  background-color: #e5e6e2;
+  background-image: radial-gradient(circle, #b4b7ae 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-position: center;
 }
 
 .work-card__media img {
@@ -528,7 +542,7 @@ body > .hero-lead {
   right: 0;
   top: -1px;
   height: 1.5px;
-  background: linear-gradient(90deg, #ef5da8 0%, #c8e56e 65%, transparent 100%);
+  background: #d84792;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.55s var(--ease);
@@ -705,9 +719,37 @@ body > .hero-lead {
   padding-top: 0;
 }
 
+@media (max-width: 1100px) {
+  .work-grid {
+    grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr);
+  }
+
+  /* Third card stacks under Bitcamp at the same width, not a full-width row */
+  .work-card:first-child:not(:last-child) {
+    grid-row: span 2;
+  }
+
+  .work-card:last-child:nth-child(odd) {
+    grid-column: 2;
+  }
+}
+
 @media (max-width: 900px) {
   .work-grid {
     grid-template-columns: 1fr;
+  }
+
+  .work-card:first-child:not(:last-child) {
+    grid-row: auto;
+  }
+
+  .work-card--demo {
+    width: min(100%, 440px);
+    justify-self: start;
+  }
+
+  .work-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .work-card--offset {

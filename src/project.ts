@@ -9,7 +9,7 @@ import {
   type StoryBlock,
   type StorySection,
 } from './lib/projects'
-import { floralMarkup, navMarkup, projectFooterMarkup } from './lib/site-chrome'
+import { floralMarkup, initFooterMark, navMarkup, projectFooterMarkup } from './lib/site-chrome'
 import {
   initCursor,
   initFloralParallax,
@@ -18,7 +18,9 @@ import {
 } from './lib/motion'
 import { initPageTransitions, markPageReady } from './lib/page-transition'
 import { initLightbox } from './lib/lightbox'
+import { gatherDemoMarkup, initGatherDemo } from './lib/gather-demo'
 import './styles/project.css'
+import './styles/gather-demo.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -37,7 +39,7 @@ function pad(n: number) {
 function renderSimple(project: Project) {
   const next = getNextProject(project.id)
   return `
-    <div class="site">
+    <div class="site site--project">
       ${navMarkup({ talkLabel: 'Let’s talk' })}
       <main class="project-simple">
         <a class="project-simple__back" href="${import.meta.env.BASE_URL}#work">← All work</a>
@@ -129,6 +131,19 @@ function renderBlock(block: StoryBlock): string {
       return `
         <figure class="narrative__figure">
           <img src="${block.src}" alt="${escapeHtml(block.alt)}" loading="lazy" />
+          <figcaption>${escapeHtml(block.caption)}</figcaption>
+        </figure>`
+    case 'phones':
+      return `
+        <figure class="narrative__phones">
+          <div class="narrative__phones-row" style="--n: ${block.phones.length}">
+            ${block.phones
+              .map(
+                (phone) =>
+                  `<img src="${phone.src}" alt="${escapeHtml(phone.alt)}" loading="lazy" />`,
+              )
+              .join('')}
+          </div>
           <figcaption>${escapeHtml(block.caption)}</figcaption>
         </figure>`
     case 'stats':
@@ -290,13 +305,14 @@ function renderStory(project: Project) {
     ? renderNarrativeSections(story.sections)
     : renderLegacySections(project, story)
 
+  const heroDemo = story.heroDemo === 'gather'
   const heroInner = `<img src="${story.heroImage}" alt="${escapeHtml(project.name)}" />`
   const liveLink = story.heroEmbed
     ? `<p class="showcase__live"><a class="arrow-link" href="${escapeHtml(story.heroEmbed)}" target="_blank" rel="noopener">View live site <span class="arrow-link__glyph" aria-hidden="true">↗</span></a></p>`
     : ''
 
   return `
-    <div class="site">
+    <div class="site site--project">
       ${navMarkup({ talkLabel: 'Let’s talk' })}
       <div class="project-layout">
         <aside class="project-side" aria-label="Project navigation">
@@ -332,9 +348,13 @@ function renderStory(project: Project) {
           </header>
 
           <div class="showcase" data-reveal style="--reveal-delay: 80ms">
-            <div class="showcase__frame" style="--frame: ${project.frame}">
+            ${
+              heroDemo
+                ? `<div class="showcase__frame showcase__frame--demo">${gatherDemoMarkup()}</div>`
+                : `<div class="showcase__frame" style="--frame: ${project.frame}">
               <div class="showcase__media">${heroInner}</div>
-            </div>
+            </div>`
+            }
             <div class="showcase__caption">
               <span>${escapeHtml(story.heroCaption)}</span>
               <span>01 / Visual</span>
@@ -433,6 +453,7 @@ initCursor()
 initLightbox([
   { selector: '.showcase__media img' },
   { selector: '.narrative__figure img' },
+  { selector: '.narrative__phones img' },
   { selector: '.experience-visual img' },
   { selector: '.project-simple__hero img' },
   {
@@ -458,4 +479,18 @@ if (project.story) {
     })
   })
 }
+// Keep the top nav pinned: publish its height for the sidebar offset, and draw
+// a hairline under it once content scrolls beneath.
+const stickyNav = document.querySelector<HTMLElement>('.site--project .site-nav')
+if (stickyNav) {
+  const syncNav = () =>
+    document.documentElement.style.setProperty('--nav-h', `${stickyNav.offsetHeight}px`)
+  const syncStuck = () => stickyNav.classList.toggle('is-stuck', window.scrollY > 4)
+  syncNav()
+  syncStuck()
+  new ResizeObserver(syncNav).observe(stickyNav)
+  window.addEventListener('scroll', syncStuck, { passive: true })
+}
+initGatherDemo()
+initFooterMark()
 markPageReady()

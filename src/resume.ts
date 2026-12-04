@@ -1,5 +1,5 @@
 import { SITE } from './lib/projects'
-import { navMarkup, projectFooterMarkup } from './lib/site-chrome'
+import { initFooterMark, navMarkup, projectFooterMarkup } from './lib/site-chrome'
 import { initCursor, initReveals } from './lib/motion'
 import { initPageTransitions, markPageReady } from './lib/page-transition'
 import './styles/resume.css'
@@ -50,4 +50,5 @@ renderResume()
 initPageTransitions()
 initReveals()
 initCursor()
+initFooterMark()
 markPageReady()

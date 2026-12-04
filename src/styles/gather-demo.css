@@ -1,0 +1,763 @@
+/* Gather product demo — see src/lib/gather-demo.ts.
+ * Layout and motion values come from the Figma frame (node 5006:2). */
+
+/* ------------------------------------------------------------------ frame */
+
+.showcase__frame--demo {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  min-height: 560px;
+  max-height: 780px;
+  padding: 0;
+  display: block;
+  /* Gray box with dots */
+  background-color: #e5e6e2;
+  background-image: radial-gradient(circle, #b4b7ae 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+.gd {
+  position: absolute;
+  inset: 0;
+  font-family: 'Plus Jakarta Sans', var(--font, sans-serif);
+  font-feature-settings: 'dlig' 1;
+  color: #0d141c;
+}
+
+.gd p {
+  margin: 0;
+}
+
+.gd img {
+  display: block;
+  max-width: none;
+}
+
+.gd__scale {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 390px;
+  height: 700px;
+  margin: -350px 0 0 -195px;
+  transform: scale(var(--gd-scale, 1));
+}
+
+.gd-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(10, 23, 46, 0.12);
+}
+
+/* ---------------------------------------------------------------- heading */
+
+.gd-head {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 3px;
+  padding: 22px 20px 18px;
+  line-height: 1.4;
+  overflow: clip;
+  transform-origin: 50% 411.765%;
+  animation:
+    gd_head_scale 11s linear infinite,
+    gd_head_translate 11s linear infinite;
+}
+
+.gd-head__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.gd-head__sub {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+/* ----------------------------------------------------------------- stages */
+
+.gd-stages {
+  position: relative;
+  flex: 1 0 0;
+  min-height: 1px;
+  overflow: clip;
+  transform-origin: 50% 43.089%;
+  animation:
+    gd_stages_scale 11s linear infinite,
+    gd_stages_translate 11s linear infinite;
+}
+
+.gd-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 390px;
+  height: 592px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: #fff;
+  padding: 16px 16px 20px;
+}
+
+.gd-stage--1 {
+  gap: 20px;
+  padding-top: 56px;
+  animation: gd_s1_opacity 11s linear infinite;
+}
+
+.gd-stage--2 {
+  gap: 20px;
+  opacity: 0;
+  translate: 0 10px;
+  animation:
+    gd_s2_opacity 11s linear infinite,
+    gd_s2_y 11s linear infinite;
+}
+
+.gd-stage--3 {
+  gap: 10px;
+  opacity: 0;
+  translate: 0 10px;
+  animation:
+    gd_s3_opacity 11s linear infinite,
+    gd_s3_y 11s linear infinite;
+}
+
+.gd-stage--4 {
+  padding-top: 92px;
+  opacity: 0;
+  translate: 0 10px;
+  animation:
+    gd_s4_opacity 11s linear infinite,
+    gd_s4_y 11s linear infinite;
+}
+
+/* ---------------------------------------------------------------- messages */
+
+.gd-msg {
+  position: relative;
+  flex: none;
+}
+
+.gd-msg__name {
+  height: 14px;
+  margin-left: 48px;
+  font-size: 14px;
+  line-height: 14px;
+  color: #4b5563;
+}
+
+.gd-msg__row {
+  position: relative;
+  width: 350px;
+  height: 39px;
+  margin-top: 6px;
+}
+
+.gd-av {
+  position: relative;
+  flex: none;
+  width: 35px;
+  height: 35px;
+}
+
+.gd-av--abs {
+  position: absolute;
+  left: 0;
+  top: 4px;
+}
+
+.gd-av img {
+  position: absolute;
+}
+
+.gd-av__glow {
+  left: -17.14%;
+  top: -17.14%;
+  width: 134.28%;
+  height: 134.28%;
+}
+
+.gd-av__fill {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gd-msg__bubble {
+  position: absolute;
+  left: 46px;
+  top: 1px;
+  box-sizing: border-box;
+  max-width: 360px;
+  padding: 5px 15px;
+  border-radius: 20px;
+  background: #d1d5db;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.gd-msg__tail {
+  position: absolute;
+  left: 38.92px;
+  top: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20.78px;
+  height: 14.49px;
+}
+
+.gd-msg__tail img {
+  width: 20.028px;
+  height: 13.332px;
+  transform: rotate(-3.38deg);
+}
+
+.gd-msg--brian,
+.gd-msg--poll {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+.gd-msg--brian {
+  animation:
+    gd_brian_opacity 11s linear infinite,
+    gd_brian_y 11s linear infinite;
+}
+
+.gd-msg--poll {
+  animation:
+    gd_poll_opacity 11s linear infinite,
+    gd_poll_y 11s linear infinite;
+}
+
+/* Stage 2 — Concierge bubble */
+
+.gd-msg--wide .gd-msg__name {
+  margin-bottom: 5px;
+}
+
+.gd-concierge {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.gd-chat {
+  position: relative;
+  flex: none;
+  width: 297px;
+  height: 60px;
+}
+
+.gd-chat__bubble {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 289px;
+  height: 60px;
+  border-radius: 20px;
+  background: #d1d5db;
+}
+
+.gd-chat__tail {
+  left: 0;
+  top: 46px;
+  width: 18.789px;
+  height: 13.102px;
+}
+
+.gd-chat__tail img {
+  width: 18.109px;
+  height: 12.054px;
+}
+
+.gd-chat__text {
+  position: absolute;
+  left: 19px;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 278px;
+  height: 36px;
+  font-size: 16px;
+  line-height: 23px;
+}
+
+/* -------------------------------------------------------------- deal card */
+
+.gd-deal {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  box-sizing: border-box;
+  width: 358px;
+  height: 357px;
+  padding-bottom: 36px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.gd-photo {
+  position: relative;
+  flex: none;
+  overflow: clip;
+  border-radius: 20px;
+}
+
+.gd-photo img {
+  position: absolute;
+  object-fit: cover;
+}
+
+.gd-photo__bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gd-photo--deal {
+  width: 100%;
+  height: 201px;
+}
+
+.gd-photo--deal .gd-photo__img {
+  left: 0;
+  top: -38px;
+  width: 358px;
+  height: 239px;
+}
+
+.gd-photo--confirm {
+  width: 326px;
+  height: 150px;
+}
+
+.gd-photo--confirm .gd-photo__img {
+  left: 0;
+  top: -28px;
+  width: 326px;
+  height: 218px;
+}
+
+.gd-deal__body {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 0;
+}
+
+.gd-deal__title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+}
+
+.gd-deal__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.gd-deal__copy {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 239px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #4b5563;
+}
+
+.gd-deal__expires {
+  font-style: italic;
+  color: #ef4444;
+}
+
+.gd-deal__cta,
+.gd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #1c60cd;
+  color: #fff;
+}
+
+.gd-deal__cta {
+  flex: none;
+  min-width: 84px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  white-space: nowrap;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  animation: gd_accept_scale 11s linear infinite;
+}
+
+/* ---------------------------------------------------------- date and time */
+
+.gd-eyebrow {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.gd-place {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1c60cd;
+}
+
+.gd-cal {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 358px;
+  height: 345px;
+  padding: 10px 0 16px;
+}
+
+.gd-cal__inner {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 288px;
+  max-width: 336px;
+}
+
+.gd-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+}
+
+.gd-cal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.gd-cal__nav img {
+  width: 18px;
+  height: 18px;
+}
+
+.gd-cal__title {
+  flex: 1 0 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  color: #121417;
+}
+
+.gd-cal__row {
+  display: flex;
+  height: 48px;
+}
+
+.gd-cal__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: #121417;
+}
+
+.gd-cal__cell--dow {
+  padding-bottom: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.gd-cal__cell--picked {
+  border-radius: 24px;
+  background: #1c60cd;
+  color: #fff;
+  font-weight: 700;
+  filter: drop-shadow(0 2px 3px #49515d);
+}
+
+.gd-time {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 3px;
+  line-height: 1.4;
+}
+
+.gd-time__label {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.gd-time__value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gd-btn {
+  flex: none;
+  width: 100%;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gd-btn--confirm {
+  padding: 12px 0;
+  animation: gd_confirm_scale 11s linear infinite;
+}
+
+.gd-btn--ok {
+  padding: 10px 0;
+}
+
+/* ------------------------------------------------------------ confirmation */
+
+.gd-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.gd-when {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.gd-address {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #4b5563;
+}
+
+.gd-perk {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1c60cd;
+}
+
+/* ----------------------------------------------------------------- motion */
+
+/* Off screen: hold the loop so it restarts calmly where it left off. */
+.gd:not(.is-live) * {
+  animation-play-state: paused !important;
+}
+
+@keyframes gd_head_scale {
+  0% { scale: 1; }
+  14.914% { animation-timing-function: ease-in-out; scale: 1; }
+  17.46% { scale: 1.22; }
+  21.558% { animation-timing-function: ease-in-out; scale: 1.22; }
+  25.079% { scale: 1; }
+  44% { animation-timing-function: ease-in-out; scale: 1; }
+  47.545% { scale: 1.45; }
+  52% { animation-timing-function: ease-in-out; scale: 1.45; }
+  55.909% { scale: 1; }
+  100% { scale: 1; }
+}
+
+@keyframes gd_head_translate {
+  0% { translate: 0 0; }
+  14.914% { animation-timing-function: ease-in-out; translate: 0 0; }
+  17.46% { translate: -15px 0; }
+  21.558% { animation-timing-function: ease-in-out; translate: -15px 0; }
+  25.079% { translate: 0 0; }
+  44% { animation-timing-function: ease-in-out; translate: 0 0; }
+  47.545% { translate: -80px -115px; }
+  52% { animation-timing-function: ease-in-out; translate: -80px -115px; }
+  55.909% { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gd_stages_scale {
+  0% { scale: 1; }
+  14.914% { animation-timing-function: ease-in-out; scale: 1; }
+  17.46% { scale: 1.22; }
+  21.558% { animation-timing-function: ease-in-out; scale: 1.22; }
+  25.079% { scale: 1; }
+  43.46% { animation-timing-function: ease-in-out; scale: 1; }
+  47.005% { scale: 1.45; }
+  51.46% { animation-timing-function: ease-in-out; scale: 1.45; }
+  55.369% { scale: 1; }
+  100% { scale: 1; }
+}
+
+@keyframes gd_stages_translate {
+  0% { translate: 0 0; }
+  14.914% { animation-timing-function: ease-in-out; translate: 0 0; }
+  17.46% { translate: -15px 0; }
+  21.558% { animation-timing-function: ease-in-out; translate: -15px 0; }
+  25.079% { translate: 0 0; }
+  43.46% { animation-timing-function: ease-in-out; translate: 0 0; }
+  47.005% { translate: -80px -115px; }
+  51.46% { animation-timing-function: ease-in-out; translate: -80px -115px; }
+  55.369% { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gd_s1_opacity {
+  0% { opacity: 1; }
+  26.364% { animation-timing-function: ease-in-out; opacity: 1; }
+  29.091% { opacity: 0; }
+  94.545% { animation-timing-function: ease-in-out; opacity: 0; }
+  98.182% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes gd_brian_opacity {
+  0% { opacity: 0; }
+  7.273% { animation-timing-function: ease-out; opacity: 0; }
+  9.455% { opacity: 1; }
+  38.543% { opacity: 1; }
+  38.579% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gd_brian_y {
+  0% { translate: 0 8px; }
+  7.273% { animation-timing-function: ease-out; translate: 0 8px; }
+  10% { translate: 0 0; }
+  98.182% { translate: 0 0; }
+  100% { translate: 0 8px; }
+}
+
+@keyframes gd_poll_opacity {
+  0% { opacity: 0; }
+  15.455% { animation-timing-function: ease-out; opacity: 0; }
+  17.636% { opacity: 1; }
+  38.543% { opacity: 1; }
+  38.579% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gd_poll_y {
+  0% { translate: 0 8px; }
+  15.455% { animation-timing-function: ease-out; translate: 0 8px; }
+  18.182% { translate: 0 0; }
+  98.182% { translate: 0 0; }
+  100% { translate: 0 8px; }
+}
+
+@keyframes gd_s2_opacity {
+  0% { opacity: 0; }
+  26.364% { animation-timing-function: ease-in-out; opacity: 0; }
+  29.091% { opacity: 1; }
+  52.727% { animation-timing-function: ease-in-out; opacity: 1; }
+  55.455% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gd_s2_y {
+  0% { translate: 0 10px; }
+  26.364% { animation-timing-function: ease-out; translate: 0 10px; }
+  29.379% { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gd_s3_opacity {
+  0% { opacity: 0; }
+  52.727% { animation-timing-function: ease-in-out; opacity: 0; }
+  55.455% { opacity: 1; }
+  72.727% { animation-timing-function: ease-in-out; opacity: 1; }
+  75.455% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gd_s3_y {
+  0% { translate: 0 10px; }
+  52.727% { animation-timing-function: ease-out; translate: 0 10px; }
+  56.182% { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gd_s4_opacity {
+  0% { opacity: 0; }
+  72.727% { animation-timing-function: ease-in-out; opacity: 0; }
+  75.455% { opacity: 1; }
+  94.545% { animation-timing-function: ease-in-out; opacity: 1; }
+  98.182% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes gd_s4_y {
+  0% { translate: 0 10px; }
+  72.727% { animation-timing-function: ease-out; translate: 0 10px; }
+  76.182% { translate: 0 0; }
+  100% { translate: 0 0; }
+}
+
+@keyframes gd_accept_scale {
+  0% { scale: 1; }
+  49.545% { animation-timing-function: ease-in-out; scale: 1; }
+  50.455% { animation-timing-function: ease-out; scale: 0.96; }
+  51.727% { scale: 1; }
+  100% { scale: 1; }
+}
+
+@keyframes gd_confirm_scale {
+  0% { scale: 1; }
+  69.545% { animation-timing-function: ease-in-out; scale: 1; }
+  70.455% { animation-timing-function: ease-out; scale: 0.96; }
+  71.727% { scale: 1; }
+  100% { scale: 1; }
+}
+
+/* Reduced motion: no loop, rest on the deal card. */
+@media (prefers-reduced-motion: reduce) {
+  .gd * {
+    animation: none !important;
+  }
+
+  .gd-stage--1 {
+    opacity: 0;
+  }
+
+  .gd-stage--2 {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

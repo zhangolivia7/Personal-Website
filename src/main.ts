@@ -1,11 +1,13 @@
 import gsap from 'gsap'
 import { bloomMarkup, initHeroAbout, initHeroBloom, initHeroCopy } from './lib/bloom'
 import { getFeatured, getMoreWorks, PROJECTS, SITE } from './lib/projects'
-import { footerCtaMarkup, navMarkup } from './lib/site-chrome'
+import { footerCtaMarkup, initFooterMark, navMarkup } from './lib/site-chrome'
+import { gatherDemoMarkup, initGatherDemo } from './lib/gather-demo'
 import { initCursor, initReveals, initSectionHandoff, initSmoothScroll } from './lib/motion'
 import { initPageTransitions, markPageReady } from './lib/page-transition'
 import 'lenis/dist/lenis.css'
 import './styles/home.css'
+import './styles/gather-demo.css'
 
 function pad(n: number) {
   return String(n).padStart(2, '0')
@@ -30,20 +32,26 @@ function renderHome() {
   const base = import.meta.env.BASE_URL
   const cards = featured
     .map((p, i) => {
-      const offset = i === 1 ? ' work-card--offset' : ''
+      const offset = featured.length === 2 && i === 1 ? ' work-card--offset' : ''
+      const demo = p.story?.heroDemo === 'gather'
+      const frame = demo
+        ? `<div class="work-card__frame">
+            <div class="work-card__media work-card__media--demo">${gatherDemoMarkup({ pad: 8 })}</div>
+          </div>`
+        : `<div class="work-card__frame">
+            <div class="work-card__media">
+              <img src="${p.cardImage}" alt="" />
+            </div>
+          </div>`
       return `
         <a
-          class="work-card${offset}"
+          class="work-card${offset}${demo ? ' work-card--demo' : ''}"
           href="${base}project.html?id=${encodeURIComponent(p.id)}"
           style="--frame: ${p.frame}"
           data-project-link="${p.id}"
           aria-label="${p.name} — view case study"
         >
-          <div class="work-card__frame">
-            <div class="work-card__media">
-              <img src="${p.cardImage}" alt="" />
-            </div>
-          </div>
+          ${frame}
           <div class="work-card__meta">
             <div class="work-card__row">
               <h3>${p.name}</h3>
@@ -101,16 +109,16 @@ function renderHome() {
               <div class="hero-works-anchor">
                 <a class="hero-works" href="#work">
                   <span class="hero-works__label">works</span>
-                  <span class="hero-works__count" aria-hidden="true">${pad(PROJECTS.length)}</span>
+                  <span class="hero-works__count" aria-hidden="true">(${PROJECTS.length})</span>
                 </a>
               </div>
               <div class="hero-about">
                 <div class="hero-about__copy" id="hero-about-more">
                   <p class="hero-about__line">
-                    <span class="hero-about__fill">i’m a&nbsp;</span><span class="hero-about__key">product designer</span><span class="hero-about__sep">&nbsp;&amp;&nbsp;</span><span class="hero-about__key hero-about__swe" data-short="swe" data-full="software engineer">swe</span>
+                    <span class="hero-about__fill">i’m a&nbsp;</span><span class="hero-about__key hero-about__swe" data-short="swe" data-full="software engineer">swe</span><span class="hero-about__sep">&nbsp;&amp;&nbsp;</span><span class="hero-about__key">product</span> <span class="hero-about__fill">designer</span>
                   </p>
                   <p class="hero-about__line">
-                    <span class="hero-about__fill">currently&nbsp;</span><span class="hero-about__key">studying at UMD</span>
+                    <span class="hero-about__fill">currently a senior in&nbsp;</span><span class="hero-about__key">CS at UMD</span>
                   </p>
                   <p class="hero-about__line">
                     <span class="hero-about__fill">and a&nbsp;</span><span class="hero-about__key">founder</span> <span class="hero-about__fill">building products people use</span>
@@ -143,7 +151,6 @@ function renderHome() {
 
       <section class="home-more" aria-label="More works">
         <hr class="hairline" data-reveal />
-        <p class="section-label" data-reveal>More works</p>
         <div class="more-list">
           ${moreRows}
         </div>
@@ -163,6 +170,7 @@ initReveals()
 initHeroBloom()
 initHeroCopy()
 initHeroAbout()
+initGatherDemo()
 initSectionHandoff()
 initCursor()
 
@@ -187,6 +195,7 @@ if (!preferReduce) {
   )
 }
 
+initFooterMark()
 markPageReady()
 
 // Keep reloads at the hero. #work should only jump when arriving from a link.
