@@ -267,79 +267,6 @@ export const PROJECTS: Project[] = [
           ],
         },
       ],
-      nextId: 'bitcamp',
-    },
-  },
-  {
-    id: 'bitcamp',
-    name: 'Bitcamp 2026',
-    timeline: 'Oct 2024 – Present',
-    year: '2026',
-    role: 'Design Director',
-    hook: 'Directed design for Bitcamp 2026 — sending hackers to explore the unknown.',
-    disciplines: 'Design team',
-    cardImage: `${BASE}redesign/work-bitcamp-card.png`,
-    accent: '#6b4f63',
-    frame: '#f1e5eb',
-    featured: true,
-    story: {
-      indexLabel: 'ORGANIZATION / 02',
-      tagline: 'Sending hackers\nto the moon.',
-      kicker: 'DESIGN DIRECTION × BRAND',
-      headline: ['Explore the', 'unknown.'],
-      summary:
-        'Visual identity and web direction for Bitcamp 2026 — a space-themed story that scales from first visit through registration weekend.',
-      roleLines: ['Design Director', 'Brand · Web'],
-      stackLines: ['Figma · Webflow', 'Adobe Creative Suite'],
-      heroImage: `${BASE}redesign/case-bitcamp/hero-poster.png`,
-      heroCaption: 'Campaign poster',
-      heroEmbed: 'https://2026.bit.camp/',
-      secondaryImage: `${BASE}redesign/flyer-bitcamp.png`,
-      secondaryCaption: 'Print and web touchpoints under one narrative.',
-      overview: {
-        challenge:
-          'Bitcamp needed a cohesive space-themed identity and web experience that could scale across marketing, registration, and the weekend-of experience without losing playful hacker energy.',
-        direction:
-          'Lead illustration, typography, and UI so every surface — from hero to campfire games — feels like one expedition.',
-      },
-      experience: {
-        points: [
-          {
-            title: 'Directed visual identity',
-            body: 'Illustration, type, and UI direction for the 2026 “explore the unknown” theme.',
-          },
-          {
-            title: 'Designed key web surfaces',
-            body: 'Hero and marketing layouts that carry the story from first visit through registration.',
-          },
-          {
-            title: 'Aligned the weekend',
-            body: 'Campfire Games and registration flows stay inside the same space narrative.',
-          },
-        ],
-        caption: 'A cohesive expedition — web, print, and weekend-of.',
-      },
-      build: [
-        {
-          label: 'SYSTEM',
-          title: 'Figma',
-          body: 'Components and art direction shared across marketing and production teams.',
-        },
-        {
-          label: 'WEB',
-          title: 'Webflow',
-          body: 'Shipped marketing surfaces that could iterate quickly with organizers.',
-        },
-        {
-          label: 'CRAFT',
-          title: 'Adobe suite',
-          body: 'Poster and print assets that match the digital identity.',
-        },
-      ],
-      takeaway: {
-        title: 'One story, many surfaces.',
-        body: 'When brand and product design share a single narrative, every touchpoint reinforces the feeling of exploration — without reinventing the look for each channel.',
-      },
       nextId: 'gather',
     },
   },
@@ -486,6 +413,79 @@ export const PROJECTS: Project[] = [
           ],
         },
       ],
+      nextId: 'bitcamp',
+    },
+  },
+  {
+    id: 'bitcamp',
+    name: 'Bitcamp 2026',
+    timeline: 'Oct 2024 – Present',
+    year: '2026',
+    role: 'Design Director',
+    hook: 'Directed design for Bitcamp 2026 — sending hackers to explore the unknown.',
+    disciplines: 'Design team',
+    cardImage: `${BASE}redesign/work-bitcamp-card.png`,
+    accent: '#6b4f63',
+    frame: '#f1e5eb',
+    featured: true,
+    story: {
+      indexLabel: 'ORGANIZATION / 02',
+      tagline: 'Sending hackers\nto the moon.',
+      kicker: 'DESIGN DIRECTION × BRAND',
+      headline: ['Explore the', 'unknown.'],
+      summary:
+        'Visual identity and web direction for Bitcamp 2026 — a space-themed story that scales from first visit through registration weekend.',
+      roleLines: ['Design Director', 'Brand · Web'],
+      stackLines: ['Figma · Webflow', 'Adobe Creative Suite'],
+      heroImage: `${BASE}redesign/case-bitcamp/hero-poster.png`,
+      heroCaption: 'Campaign poster',
+      heroEmbed: 'https://2026.bit.camp/',
+      secondaryImage: `${BASE}redesign/flyer-bitcamp.png`,
+      secondaryCaption: 'Print and web touchpoints under one narrative.',
+      overview: {
+        challenge:
+          'Bitcamp needed a cohesive space-themed identity and web experience that could scale across marketing, registration, and the weekend-of experience without losing playful hacker energy.',
+        direction:
+          'Lead illustration, typography, and UI so every surface — from hero to campfire games — feels like one expedition.',
+      },
+      experience: {
+        points: [
+          {
+            title: 'Directed visual identity',
+            body: 'Illustration, type, and UI direction for the 2026 “explore the unknown” theme.',
+          },
+          {
+            title: 'Designed key web surfaces',
+            body: 'Hero and marketing layouts that carry the story from first visit through registration.',
+          },
+          {
+            title: 'Aligned the weekend',
+            body: 'Campfire Games and registration flows stay inside the same space narrative.',
+          },
+        ],
+        caption: 'A cohesive expedition — web, print, and weekend-of.',
+      },
+      build: [
+        {
+          label: 'SYSTEM',
+          title: 'Figma',
+          body: 'Components and art direction shared across marketing and production teams.',
+        },
+        {
+          label: 'WEB',
+          title: 'Webflow',
+          body: 'Shipped marketing surfaces that could iterate quickly with organizers.',
+        },
+        {
+          label: 'CRAFT',
+          title: 'Adobe suite',
+          body: 'Poster and print assets that match the digital identity.',
+        },
+      ],
+      takeaway: {
+        title: 'One story, many surfaces.',
+        body: 'When brand and product design share a single narrative, every touchpoint reinforces the feeling of exploration — without reinventing the look for each channel.',
+      },
       nextId: 'trachsense',
     },
   },
