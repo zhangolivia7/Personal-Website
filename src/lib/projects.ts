@@ -26,8 +26,19 @@ export type StoryFigure = {
 export type StoryBlock =
   | { type: 'text'; text: string }
   | { type: 'items'; items: StoryItem[] }
-  | { type: 'figure'; src: string; alt: string; caption: string }
-  | { type: 'phones'; phones: { src: string; alt: string }[]; caption: string }
+  | { type: 'figure'; src: string; alt: string; caption: string; framed?: boolean }
+  | {
+      type: 'phones'
+      phones: { src: string; alt: string }[]
+      caption: string
+      /** Transparent phone cutouts: no white card, radius, or shadow behind each image. */
+      bare?: boolean
+    }
+  | {
+      type: 'styleguide'
+      colors: { name: string; hex: string }[]
+      fonts: { name: string; role: string; family: string; weight: number }[]
+    }
   | { type: 'stats'; stats: { value: string; label: string }[] }
   | { type: 'quote'; text: string; attribution: string }
   | {
@@ -519,12 +530,299 @@ export const PROJECTS: Project[] = [
     name: 'ShellSeek',
     timeline: '2024',
     year: '2024',
-    role: 'Builder',
-    hook: 'A coastal discovery experience built for exploration.',
-    disciplines: 'Product · Design',
+    role: 'UI/UX',
+    hook: 'Redesign of UMD’s map application; IDEA258U: Introduction to UI/UX Design.',
+    disciplines: 'UI/UX · Design',
     cardImage: `${BASE}assets/ShellSeek.png`,
     accent: '#4a7088',
     frame: '#e2eef4',
+    story: {
+      indexLabel: 'CLASS PROJECT / 04',
+      tagline: 'Finding your classroom,\nwithout the guesswork.',
+      kicker: 'UI/UX DESIGN × RESEARCH',
+      headline: ['A campus map that', 'goes inside the building.'],
+      summary:
+        'A prototype redesign of the UMD campus map app for students who get lost once they are inside a building. It won the class design competition in IDEA 258U: Introduction to UI/UX Design.',
+      roleLines: ['UI/UX', 'Team of two with Christie'],
+      stackLines: ['Figma', 'Montserrat · Nunito Sans'],
+      heroImage: `${BASE}assets/ShellSeek.png`,
+      heroCaption: 'The ShellSeek map',
+      sections: [
+        {
+          id: 'about',
+          title: 'About ShellSeek',
+          blocks: [
+            {
+              type: 'text',
+              text: 'ShellSeek is a prototype of a redesigned, re-imagined campus navigation app that helps University of Maryland (UMD) students find classrooms and facilities inside campus buildings. It is built for students, and it addresses the confusion and delays caused by inconsistent building layouts and an outdated campus map. My teammate Christie and I completed the project in under 13 weeks, and we received the highest number of peer investments during our final showcase.',
+            },
+            {
+              type: 'figure',
+              src: `${BASE}redesign/case-shellseek/intro-hand.webp`,
+              alt: 'A student holding a phone with the ShellSeek map on screen',
+              caption: 'Checking the map between classes.',
+            },
+          ],
+        },
+        {
+          id: 'problem',
+          title: 'The problem',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Undergraduate students at UMD often have trouble finding their classes inside buildings. They are unfamiliar with campus and with specific buildings, and each building lays out its hallways and rooms differently. Time spent searching for a classroom can make students late and add unnecessary stress, which gets in the way of their education.',
+            },
+          ],
+        },
+        {
+          id: 'solution',
+          title: 'Proposed solution',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Using our own experiences and the experiences of classmates we interviewed, we looked at every struggle we had and redesigned the old app to make the UMD map more user friendly and useful. We focused on four areas.',
+            },
+            {
+              type: 'items',
+              items: [
+                {
+                  label: 'Focus 01',
+                  title: 'Indoor navigation for buildings',
+                  body: 'Directions that continue inside the building, so you can find the room itself.',
+                },
+                {
+                  label: 'Focus 02',
+                  title: 'Real-time construction, crime, and traffic updates',
+                  body: 'Routes that reflect what is happening on campus right now.',
+                },
+                {
+                  label: 'Focus 03',
+                  title: 'Accessibility options',
+                  body: 'Settings such as wheelchair-accessible routes and avoiding busy roads.',
+                },
+                {
+                  label: 'Focus 04',
+                  title: 'An interface built by students, for students',
+                  body: 'Designed around the first-week confusion we heard about in our interviews.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'research',
+          title: 'Research',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Many campus navigation signs are hard to find or read, especially for freshmen. To cope, students often rely on Google Maps, which only gets them to a building and not to a specific classroom, or they use the campus map or ask someone for help. The official campus map has key flaws. It lacks building interiors, it does not show your current location, and it has no real-time updates on construction, crime, or foot traffic. The main issues were a lack of indoor mapping, poor mobile integration, and an outdated UI.',
+            },
+            {
+              type: 'figure',
+              src: `${BASE}redesign/case-shellseek/research-umd-site.webp`,
+              alt: 'The official UMD campus map',
+              caption: 'The official UMD campus map.',
+            },
+            {
+              type: 'phones',
+              bare: true,
+              caption: 'The UMD Campus Map app on a phone.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-shellseek/research-umd-app.webp`,
+                  alt: 'The UMD Campus Map app on a phone',
+                },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'We interviewed two UMD students from different years and majors about their first-week experiences and navigation pain points. The common themes were getting lost in confusing buildings like ESJ and the Atlantic Building, confusion with the app’s interface, and a lack of accessible routes for students with mobility needs. These insights shaped our feature priorities and UI decisions.',
+            },
+            {
+              type: 'figure',
+              src: `${BASE}redesign/case-shellseek/research-esj.webp`,
+              alt: 'The Edward St. John Learning and Teaching Center at UMD',
+              caption: 'Edward St. John Learning & Teaching Center, one of the buildings students said they got lost in.',
+            },
+            {
+              type: 'text',
+              text: 'The core user flow goes from a splash screen to the map, then search, routes, and navigation. From there, students either use AR navigation or indoor navigation, and the flow ends on an arrival screen. Preferences sit alongside the flow as a separate screen.',
+            },
+          ],
+        },
+        {
+          id: 'persona',
+          title: 'User persona',
+          blocks: [
+            {
+              type: 'quote',
+              text: 'As an underclassman who doesn’t know the ins-and-outs of campus yet, I want to be able to find what I need quickly and easily.',
+              attribution: 'Emily, our user persona',
+            },
+            {
+              type: 'figure',
+              src: `${BASE}redesign/case-shellseek/persona.webp`,
+              alt: 'Emily, our user persona',
+              caption: 'Emily, the student we designed for.',
+              framed: true,
+            },
+            {
+              type: 'stats',
+              stats: [
+                { value: '18', label: 'Age' },
+                { value: 'Student', label: 'Work' },
+                { value: 'INFJ', label: 'Character (Advocate)' },
+                { value: 'College Park', label: 'Location' },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'Emily is an underclassman at the University of Maryland, College Park. She has used the UMD map or another navigation tool on campus, and she is not satisfied with what is available. She lives in campus housing and attends classes and events on campus. She has a good sense of the campus layout, but inside buildings things get confusing.',
+            },
+            {
+              type: 'text',
+              text: 'Emily wants to get around campus more efficiently, especially inside classrooms. Her long-term goals are to graduate from UMD and find a good career in her field. She wants the new tool to give her ease of mind and a sense of satisfaction.',
+            },
+            {
+              type: 'text',
+              text: 'Her frustrations are that the UMD map does not help once she is inside a building, signage can be unclear, and construction, crime, and foot and car traffic are not reflected on the map. Being late because of navigation confusion causes her stress.',
+            },
+            {
+              type: 'text',
+              text: 'She enjoys things that are easy to use, looks around for help when she is confused, and likes to double-check that she is on the right track. She likes it when elevators and bathrooms are easy to find, prefers customizable tools, and likes big displays and signs.',
+            },
+          ],
+        },
+        {
+          id: 'guidelines',
+          title: 'Design guidelines',
+          blocks: [
+            {
+              type: 'text',
+              text: 'We chose a turtle head on a pin because it combines both parts of the project, UMD and navigation. It is a simple design that is recognizable anywhere.',
+            },
+            {
+              type: 'styleguide',
+              colors: [
+                { name: 'Maryland Red', hex: '#E21833' },
+                { name: 'Dark Red', hex: '#A50016' },
+                { name: 'Green', hex: '#235418' },
+                { name: 'Dark Gray', hex: '#595959' },
+                { name: 'Light Gray', hex: '#727272' },
+                { name: 'Black', hex: '#000000' },
+                { name: 'White', hex: '#FFFFFF' },
+              ],
+              fonts: [
+                { name: 'Montserrat', role: 'Headers', family: 'Montserrat', weight: 700 },
+                { name: 'Nunito Sans', role: 'Body and subtext', family: 'Nunito Sans', weight: 400 },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'We chose Nunito Sans for body text because it is sleek and readable, and it pairs well with Montserrat for headers. We also chose simple, recognizable icons so navigation stays intuitive, which supports accessibility and efficiency.',
+            },
+          ],
+        },
+        {
+          id: 'lofi',
+          title: 'Lo-fi prototype',
+          blocks: [
+            {
+              type: 'text',
+              text: 'Our lo-fi prototype outlines the flow and design of the main screens.',
+            },
+            {
+              type: 'phones',
+              caption: 'Search, preference, navigation, and incident screens.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-2.webp`,
+                  alt: 'Lo-fi search screen with start and destination fields',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-1.webp`,
+                  alt: 'Lo-fi preferences screen with accessibility and transportation settings',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-3.webp`,
+                  alt: 'Lo-fi walking directions toward a building',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-4.webp`,
+                  alt: 'Lo-fi incident warning with an option to take an alternate route',
+                },
+              ],
+            },
+            {
+              type: 'phones',
+              caption: 'Indoor navigation and arrival screens.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-5.webp`,
+                  alt: 'Lo-fi prompt to switch to indoor navigation',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-6.webp`,
+                  alt: 'Lo-fi indoor navigation view with a next-direction arrow',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/lofi-7.webp`,
+                  alt: 'Lo-fi arrival screen',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'hifi',
+          title: 'Hi-fi prototype',
+          blocks: [
+            {
+              type: 'text',
+              text: 'In the hi-fi prototype, users choose a start location, a destination, and optionally a specific room, along with their method of transportation. They then compare route options and follow directions on the map.',
+            },
+            {
+              type: 'phones',
+              caption: 'From search, to route options, to directions.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-shellseek/hifi-6.webp`,
+                  alt: 'Hi-fi search screen with suggested campus buildings',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/hifi-2.webp`,
+                  alt: 'Hi-fi route options with travel time, distance, and elevation',
+                },
+                {
+                  src: `${BASE}redesign/case-shellseek/hifi-7.webp`,
+                  alt: 'Hi-fi directions from the current location to a building',
+                },
+              ],
+            },
+            {
+              type: 'phones',
+              caption: 'Inside the building, a floor map shows the way to the room.',
+              phones: [
+                {
+                  src: `${BASE}redesign/case-shellseek/hifi-11.webp`,
+                  alt: 'Hi-fi floor map showing the way to a room inside a building',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'impact',
+          title: 'Impact',
+          blocks: [
+            {
+              type: 'text',
+              text: 'ShellSeek was a prototype, but it won the class design competition. Users were able to move through the app intuitively and easily, and they gave positive feedback on our palette, logo, and font choices.',
+            },
+          ],
+        },
+      ],
+    },
   },
 ]
 

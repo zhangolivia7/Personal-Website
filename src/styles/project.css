@@ -431,10 +431,124 @@
   box-shadow: 0 16px 40px rgba(41, 45, 38, 0.14);
 }
 
+.narrative__phones--bare .narrative__phones-row {
+  justify-items: center;
+}
+
+.narrative__phones--bare img {
+  width: auto;
+  max-width: 100%;
+  max-height: 560px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 16px 28px rgba(41, 45, 38, 0.2));
+}
+
 .narrative__phones figcaption {
   margin-top: 10px;
   font-size: 11px;
   color: var(--muted);
+}
+
+/* Image with rounded corners baked in, floated inside a gray box with an inner border. */
+.narrative__figure-frame {
+  display: flex;
+  justify-content: center;
+  padding: 28px 20px;
+  border-radius: 6px;
+  background: #e5e6e2;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.narrative__figure--framed img {
+  width: min(100%, 420px);
+  border: 6px solid #fff;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(41, 45, 38, 0.14);
+}
+
+/* Design guidelines: colors and typefaces in one box. */
+.styleguide {
+  padding: 22px;
+  border-radius: 6px;
+  background: #e5e6e2;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.styleguide__colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 10px;
+}
+
+.styleguide__swatch {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 112px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--swatch);
+  color: #fff;
+}
+
+.styleguide__swatch.is-light {
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.styleguide__swatch-name {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.styleguide__swatch-hex {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.styleguide__fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.styleguide__font {
+  padding: 18px 20px 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.styleguide__font p {
+  margin: 0;
+}
+
+.styleguide__font-name {
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.styleguide__font-sample {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.styleguide__font-role {
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .styleguide__fonts {
+    grid-template-columns: 1fr;
+  }
 }
 
 .narrative__stats {

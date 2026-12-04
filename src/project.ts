@@ -129,13 +129,43 @@ function renderBlock(block: StoryBlock): string {
         </div>`
     case 'figure':
       return `
-        <figure class="narrative__figure">
+        <figure class="narrative__figure${block.framed ? ' narrative__figure--framed' : ''}">
+          ${block.framed ? '<div class="narrative__figure-frame">' : ''}
           <img src="${block.src}" alt="${escapeHtml(block.alt)}" loading="lazy" />
+          ${block.framed ? '</div>' : ''}
           <figcaption>${escapeHtml(block.caption)}</figcaption>
         </figure>`
+    case 'styleguide':
+      return `
+        <div class="styleguide">
+          <div class="styleguide__colors">
+            ${block.colors
+              .map((c) => {
+                const light = c.hex.toUpperCase() === '#FFFFFF'
+                return `
+              <div class="styleguide__swatch${light ? ' is-light' : ''}" style="--swatch: ${c.hex}">
+                <span class="styleguide__swatch-name">${escapeHtml(c.name)}</span>
+                <span class="styleguide__swatch-hex">${escapeHtml(c.hex)}</span>
+              </div>`
+              })
+              .join('')}
+          </div>
+          <div class="styleguide__fonts">
+            ${block.fonts
+              .map(
+                (f) => `
+              <div class="styleguide__font">
+                <p class="styleguide__font-name" style="font-family: '${f.family}', sans-serif; font-weight: ${f.weight}">${escapeHtml(f.name)}</p>
+                <p class="styleguide__font-sample" style="font-family: '${f.family}', sans-serif; font-weight: ${f.weight}">Aa Bb Cc 0123456789</p>
+                <p class="styleguide__font-role">${escapeHtml(f.role)}</p>
+              </div>`,
+              )
+              .join('')}
+          </div>
+        </div>`
     case 'phones':
       return `
-        <figure class="narrative__phones">
+        <figure class="narrative__phones${block.bare ? ' narrative__phones--bare' : ''}">
           <div class="narrative__phones-row" style="--n: ${block.phones.length}">
             ${block.phones
               .map(
